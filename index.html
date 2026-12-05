@@ -17,21 +17,1317 @@ body{background:radial-gradient(ellipse at 10% 0%,#20271c 0%,transparent 44%),va
 header{padding-top:17px;padding-bottom:17px}.brand{font-size:32px}.brand span{color:#d2d8a8}.header-note{letter-spacing:1.6px}.edition{color:#c3aa78;border:1px solid #655b40;padding:3px 7px;border-radius:2px;margin-left:8px;font-size:9px;letter-spacing:1.3px;vertical-align:middle}
 .shell{grid-template-columns:minmax(295px,350px) minmax(0,1fr);gap:40px;padding-top:32px}.intro h1{font-size:clamp(44px,4.5vw,68px);letter-spacing:-3.7px}.intro h1 i{color:#d1dbac}.intro p{font-size:14px}.flower-option{border-radius:5px;min-height:58px;background:#192019}.flower-option[aria-pressed=true]{background:#2b3927;border-color:#b9c994}.flower-option svg{width:38px;height:38px;flex-shrink:0}.flower-option small{color:#a9b5a3}.stage{height:min(77vh,770px);min-height:570px;border-radius:7px;--stage-a:#344738;--stage-b:#0b130e;background:radial-gradient(ellipse at 48% 35%,var(--stage-a) 0%,var(--stage-b) 78%)}.stage:after{inset:12px;border-radius:0;border-color:#e5d8aa27}.stage:before{opacity:.08}.orb{width:min(76%,540px);top:10%;border-color:#f0e9c313;opacity:.7}.orb:after{inset:7%;border-style:solid;border-color:#f0e9c309}.canvas-zone{inset:3% 0 15%}.stage-foot{bottom:29px}.stage-foot h2{font-size:clamp(32px,4.5vw,52px)}.stage-foot p{font-size:12px}.stage-label{top:26px;left:28px;right:28px}.stage-label span{font-size:11px;letter-spacing:1.8px}.stage-label .issue{color:#d8cba4}.stage-controls{flex-wrap:wrap}.stage-controls p{flex:1;min-width:100px}.controlbuttons{flex-wrap:wrap;justify-content:flex-end}.studio-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.studio-options label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.studio-options select{width:100%;padding:10px 8px;border:1px solid var(--line);border-radius:5px;background:#1b231c;color:var(--ink);font:inherit;font-size:12px}.studio-options select:focus-visible{outline:2px solid var(--accent)}.receiver #studio-style{display:none}.studio-caption{font:10px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#e8dbb9;opacity:.72;position:absolute;bottom:12px;left:20px;z-index:3;pointer-events:none}.gift-card{border-radius:4px;border:1px solid #ddd0b1;background:repeating-linear-gradient(0deg,#f3ecd9,#f3ecd9 3px,#f1e9d5 4px);box-shadow:0 5px 24px #0002}.gift-card:after{content:'✳';color:#5d674a}.zoom-controls{display:flex;gap:3px}.receiver .stage{height:min(78vh,760px)}.receiver .stage-foot h2{font-size:clamp(30px,6vw,50px)}.receiver .gift-card{border:1px solid #cfbd91}.stage[data-theme=rose]{--stage-a:#663748;--stage-b:#211019}.stage[data-theme=midnight]{--stage-a:#293d59;--stage-b:#090e19}.stage[data-theme=cream]{--stage-a:#76664b;--stage-b:#26221a}.stage[data-theme=ink]{--stage-a:#25242d;--stage-b:#08080b}.stage[data-theme=ivory]{--stage-a:#777c68;--stage-b:#333c32}.quick{border-radius:4px}.no-webgl #zoom-in,.no-webgl #zoom-out{display:none}.receiver #mobile-pick{display:none}.stage .canvas-zone:focus-visible{outline:1px solid #c9d39c;outline-offset:-5px}
 @media(max-width:820px){.shell{grid-template-columns:1fr;gap:23px;padding-top:15px}.stage{height:clamp(430px,64vh,600px);min-height:0}.receiver .stage{height:clamp(430px,67vh,650px)}.intro h1{font-size:48px}.stage-foot{bottom:27px}.stage-controls p{max-width:none}.stage-controls .controlbuttons{gap:4px}.controlbuttons .iconbtn{padding:6px 8px}.studio-caption{font-size:8px;bottom:7px}.stage-label{top:22px;left:22px;right:22px}.canvas-zone{inset:4% 0 17%}.edition{display:none}}
+
+/* The everlasting garden — v3 */
+:root{--accent:#dbe6ae;--line:#39453a;--muted:#b2bca9}body{background:radial-gradient(ellipse at 12% 0%,#29301e 0%,transparent 40%),#151b16}.shell{max-width:1390px;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:44px}.intro h1{font-size:clamp(43px,4.1vw,61px);line-height:.99}.workshop{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.workshop summary{cursor:pointer;font-size:13px;font-weight:650;display:flex;justify-content:space-between;gap:8px;align-items:center}.workshop summary:before{content:'+';color:var(--accent);margin-right:2px}.workshop[open] summary:before{content:'−'}.workshop summary span{font-weight:400;font-size:10px;color:var(--muted);margin-left:auto}.workshop[open] summary{margin-bottom:14px}.micro{font-size:11px;color:var(--muted);line-height:1.5}.wide{width:100%;margin:7px 0}.fieldrow{margin-top:8px}.mood-fields{margin-top:12px}.check{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:12px;color:var(--ink)}.check input{width:16px;height:16px;accent-color:var(--accent)}.design-row{display:grid;grid-template-columns:1fr 1fr 58px;gap:7px;align-items:end;margin:9px 0}.design-name{font-size:12px;align-self:center;color:var(--ink)}.design-name small{display:block;font-size:10px;color:var(--muted)}select{width:100%;background:#111913;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 7px;min-width:0;font:inherit;font-size:12px}select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.stage[data-theme=moon]{--stage-a:#454f78;--stage-b:#101423;--stage-c:#c3d7ff}.stage[data-theme=rain]{--stage-a:#38585b;--stage-b:#122428;--stage-c:#b5e1df}.stage[data-theme=sunset]{--stage-a:#9f5944;--stage-b:#372431;--stage-c:#ffe2a5}.stage[data-theme=studio]{--stage-a:#9b8b74;--stage-b:#544c41;--stage-c:#eee0ce}.stage{box-shadow:0 20px 70px #0004;height:clamp(500px,68vh,700px)}.atmosphere{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.float{position:absolute;top:-12%;left:var(--x);width:var(--sz);height:calc(var(--sz)*.75);background:#f3a7b7;border-radius:90% 15% 90% 20%;opacity:.75;animation:fall var(--duration) linear infinite;animation-delay:var(--delay);box-shadow:0 0 5px #f5bcc830}.float.pollen{background:#ffdf9b;border-radius:50%;width:4px;height:4px;box-shadow:0 0 9px #ffe4a7;animation-name:floatup;top:100%}.float.rain{background:#d6ecf0a0;border-radius:4px;width:1px;height:35px;animation-name:rainfall}.float.butterflies{background:none;box-shadow:none;color:#ffe1aa;width:auto;height:auto;font-size:18px;animation-name:floatup}.receiver #stage-share{display:none}.extra-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.gift-card details{border-top:1px solid #26332a28;margin-top:18px;padding-top:12px}.gift-card details summary{cursor:pointer;font:italic 17px Georgia}.gift-card .meaning-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}.meaning-chip{border:1px solid #75806b66;background:transparent;color:#35462f;border-radius:99px;padding:4px 9px;font-size:11px}.meaning-chip[aria-pressed=true]{background:#d3dfbd}.gift-card .meaning-detail{font:12px/1.5 system-ui;color:#566448}.history-row{display:flex;gap:8px;align-items:center;margin:8px 0}.history-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:11px;color:var(--muted)}#qr{background:white;width:min(100%,290px);height:auto;image-rendering:pixelated;margin:12px auto}#qr-area{text-align:center}#envelope{background:#ede4d0;color:#2e3d30;border:1px solid #bcae92;padding:12px;max-width:440px;box-shadow:0 25px 100px #0009}#envelope::backdrop{background:#0d160ff2;backdrop-filter:blur(14px)}.envelope-paper{border:1px solid #bcae92;text-align:center;padding:36px 22px 18px}.envelope-paper .eyebrow,.envelope-paper p{color:#6d775e}.envelope-paper h2{font:italic 40px/1.05 Georgia;margin:26px 0 10px}.envelope-paper .primary{background:#314531;color:#f4ead6}.envelope-graphic{position:relative;width:210px;height:132px;margin:27px auto 0;background:#d8c7a4;border:1px solid #ac9873;overflow:hidden;box-shadow:0 10px 22px #50442b35}.envelope-graphic:before{content:'';position:absolute;inset:0;background:#f1e1c1;clip-path:polygon(0 0,100% 0,50% 68%);filter:drop-shadow(0 4px 4px #86704a55)}.envelope-graphic:after{content:'';position:absolute;inset:0;background:#e8d8b6;clip-path:polygon(0 100%,0 15%,50% 70%,100% 15%,100% 100%)}.envelope-graphic span{position:absolute;z-index:1;left:calc(50% - 22px);top:calc(60% - 22px);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#914957;color:#f3d4bf;font:25px Georgia;box-shadow:inset 0 0 0 4px #a85c68,0 3px 5px #57433155}.unfold .canvas-zone{animation:bloom-in 2s cubic-bezier(.2,.75,.2,1) both}.unfold .stage-foot{animation:bloom-in 1.6s .6s both}@keyframes bloom-in{from{opacity:0;transform:scale(.64) translateY(35px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes fall{to{transform:translate(95px,78vh) rotate(480deg)}}@keyframes floatup{to{transform:translate(-75px,-78vh) rotate(40deg);opacity:0}}@keyframes rainfall{to{transform:translate(-25px,80vh);opacity:.25}}@media(max-width:820px){.shell{grid-template-columns:1fr;gap:20px}.intro h1{font-size:46px}.design-row{grid-template-columns:1fr 1fr 60px}.stage{height:clamp(400px,60vh,570px)}.extra-controls{justify-content:flex-end}}@media(prefers-reduced-motion:reduce){.atmosphere{display:none}.unfold .canvas-zone,.unfold .stage-foot{animation:none}}
+
+/* 3.1 — immersive, still-by-default recipient experience */
+.gift-top,.gift-bottom{display:none}
+body.receiver{overflow:hidden;overscroll-behavior:none}
+.receiver header,.receiver footer,.receiver .stage-top,.receiver .stage-label,.receiver .studio-caption,.receiver #gift-details-home{display:none}
+.receiver .shell{display:block;margin:0;padding:0;max-width:none;width:100%;height:100vh;height:100dvh}
+.receiver .stage-wrap{position:relative;top:0;width:100%;height:100%}
+.receiver .stage{width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;touch-action:none}
+.receiver .stage:after{inset:clamp(10px,2.2vw,28px);border-radius:0;opacity:.65}
+.receiver .canvas-zone{inset:9% max(0px,calc((100% - 960px)/2)) 18%;touch-action:none}
+.receiver .orb{width:min(70%,58vh,620px);top:12%}
+.receiver .gift-top{position:absolute;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;z-index:5;top:max(22px,calc(env(safe-area-inset-top) + 14px));left:max(24px,calc(env(safe-area-inset-left) + 16px));right:max(24px,calc(env(safe-area-inset-right) + 16px));pointer-events:none}
+.gift-dedication{display:grid;gap:4px;min-width:0;max-width:calc(100% - 100px);color:#fff7e5;text-shadow:0 1px 12px #0008}
+.gift-dedication span{font-size:9px;font-weight:650;letter-spacing:1.8px;opacity:.72}
+.gift-dedication strong{font:italic clamp(21px,3vw,34px)/1.15 Georgia,serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gift-tools{display:flex;gap:7px;pointer-events:auto;flex:none}
+.gift-tool{display:grid;place-items:center;border:1px solid #fff5;background:#0e171866;color:#fff9eb;width:43px;height:43px;border-radius:50%;font:21px/1 system-ui;backdrop-filter:blur(9px)}
+.gift-tool:hover,.gift-tool[aria-pressed=true]{background:#ffffff26}
+.receiver.no-webgl #gift-spin{display:none}
+.receiver .stage-foot{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 72px);left:20px;right:20px}
+.receiver .stage-foot h2{font-size:clamp(26px,5vw,52px);line-height:1.05}
+.receiver .stage-foot p{font-size:12px;line-height:1.4}
+.receiver .gift-bottom{display:flex;position:absolute;bottom:max(17px,calc(env(safe-area-inset-bottom) + 9px));left:15px;right:15px;align-items:center;flex-direction:column;gap:5px;z-index:5}
+.gift-note-button{border:1px solid #fff5;color:#fff9e7;background:#10171266;border-radius:30px;padding:10px 18px;min-height:44px;font:italic 17px Georgia,serif;backdrop-filter:blur(10px)}
+.gift-note-button span{margin-left:14px;font:12px system-ui;opacity:.8}
+.gift-note-button:hover{background:#ffffff25}
+.gift-touch{font-size:10px;color:#fff9e7a0;letter-spacing:.4px}
+#gift-note-dialog{width:min(620px,calc(100% - 26px));max-width:620px;max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);padding:16px;overflow:auto;overscroll-behavior:contain;background:#18221b;border-color:#ffffff38}
+#gift-note-dialog::backdrop{background:#08130bd9;backdrop-filter:blur(14px)}
+.note-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:1.4px;color:#c9d2b5}
+.note-dialog-head button{white-space:nowrap;min-height:42px;letter-spacing:0}
+.receiver #gift-note-dialog .gift-card{margin-top:14px;padding:24px 18px}.receiver #gift-note-dialog #card-note,.receiver #gift-note-dialog #letter-text{color:var(--dark)}
+.receiver #gift-note-dialog .stage-controls{margin-top:14px}
+.receiver #gift-note-dialog .receiver-actions{flex-wrap:wrap}
+.receiver #gift-note-dialog .mobile-actions{display:none}
+.receiver #envelope{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));border:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,#354839,#101b15 78%);color:#f4ebd8;overflow:auto}
+.receiver #envelope[open]{display:grid;place-items:center}
+.receiver #envelope::backdrop{background:#101b15}
+.receiver #envelope .envelope-paper{width:min(100%,410px);border-color:#c9bb9466;background:#ede4d0;color:#2e3d30;box-shadow:0 24px 80px #0005;padding:clamp(18px,5vh,36px) 22px 18px}
+.receiver #envelope .envelope-paper h2,.receiver #envelope .envelope-paper p{overflow-wrap:anywhere}
+@media(max-width:600px){.receiver .gift-top{left:max(21px,env(safe-area-inset-left));right:max(21px,env(safe-area-inset-right))}.gift-dedication span{font-size:8px;letter-spacing:1.2px}.receiver .canvas-zone{inset:9% 0 22%}.receiver .orb{top:18%;width:85%}.receiver .stage-foot{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 73px)}}
+@media(max-height:500px) and (orientation:landscape){.receiver .canvas-zone{inset:17% 32% 0 0}.receiver .orb{display:none}.receiver .stage-foot{left:69%;right:20px;bottom:46%;transform:translateY(50%)}.receiver .stage-foot h2{font-size:clamp(20px,3.5vw,34px)}.receiver .gift-bottom{left:69%;right:12px;bottom:max(16px,env(safe-area-inset-bottom))}.receiver #envelope .envelope-paper{padding:12px 18px}.receiver #envelope .envelope-graphic{height:90px;margin:10px auto 0}.receiver #envelope .envelope-paper h2{font-size:28px;margin:12px 0 6px}}
 </style>
 </head>
-<body>
-<header><a class="brand" href="" id="brand">petal<span>post.</span><small class="edition">ATELIER / 02</small></a><div class="header-note"><i class="dot"></i> A garden in your pocket</div></header>
+<body><script>if(location.hash.startsWith('#gift=')||document.querySelector('meta[name=petal-gift]').content)document.body.classList.add('receiver');</script>
+<header><a class="brand" href="" id="brand">petal<span>post.</span><small class="edition">GARDEN / 03.1</small></a><div class="header-note"><i class="dot"></i> A garden in your pocket</div></header>
 <main class="shell">
 <section class="editor" id="editor" aria-label="Create a flower gift">
-<div class="intro"><div class="eyebrow">The botanical atelier / No. 02</div><h1>Say it with<br><i>flowers.</i></h1><p>Choose a bloom, make it yours, and send a little piece of nature that never wilts.</p></div>
-<div class="panel-title"><h2>01 / Choose your flowers</h2><button class="iconbtn" id="mix-mode" aria-pressed="false">＋ Mix varieties</button></div><div class="smallcaps" id="selected-count" style="margin-bottom:8px">1 selected</div><div class="flowers" id="flowers"></div><div class="studio-options" id="studio-style"><div><label for="arrange">Arrangement</label><select id="arrange"><option value="bouquet">Hand-tied bouquet</option><option value="stem">Single specimen</option></select></div><div><label for="art-mode">Art style</label><select id="art-mode"><option value="natural">Natural botanical</option><option value="stardust">Stardust particles</option></select></div></div></div>
-<div class="section"><div class="panel-title"><h2>02 / Make it personal</h2><span>Optional</span></div><div class="fieldrow"><div><label for="to">To</label><input id="to" maxlength="40" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="40" placeholder="Your name" autocomplete="off"></div></div><div class="message-field"><label for="note">A little note</label><textarea id="note" maxlength="240" placeholder="Something you wish you could say in flowers..."></textarea><div class="count" id="count">0 / 240</div></div></div>
-<div class="section"><div class="panel-title"><h2>03 / Set the mood</h2><span>Backdrop</span></div><div class="themes" id="themes"></div>
-<div class="actions"><button class="primary" id="create">Create gift link ↗</button><button class="secondary" id="download">Save gift HTML</button><button class="secondary" id="surprise">Surprise me ✳</button></div><p class="fineprint">Free, no account. Your gift details travel in the link itself, not to a server.</p>
+<div class="intro"><div class="eyebrow">The everlasting garden / No. 03</div><h1>A little garden.<br><i>A lot of feeling.</i></h1><p>Arrange real-time 3D blooms, write something only they will understand, and send a garden that never wilts.</p></div>
+<div class="panel-title"><h2>01 / Choose your flowers</h2><button class="iconbtn" id="mix-mode" aria-pressed="false">＋ Mix varieties</button></div><div class="smallcaps" id="selected-count" style="margin-bottom:8px">1 selected</div><div class="flowers" id="flowers"></div><div class="studio-options" id="studio-style"><div><label for="arrange">Arrangement</label><select id="arrange"><option value="bouquet">Hand-tied bouquet</option><option value="stem">Single specimen</option></select></div><div><label for="art-mode">Art style</label><select id="art-mode"><option value="natural">Natural botanical</option><option value="stardust">Stardust particles</option></select></div></div>
+<details class="section workshop" open><summary>02 / The flower shop <span>Design your bouquet</span></summary><div id="flower-design"></div><div class="fieldrow"><div><label for="wrapping">Wrapping</label><select id="wrapping"><option value="raffia">Raffia tie</option><option value="paper">Kraft paper</option><option value="silk">Rose paper</option><option value="ivory">Ivory paper</option><option value="none">No wrapping</option></select></div><div><label for="ribbon">Ribbon</label><select id="ribbon"><option value="gold">Champagne</option><option value="pink">Rose</option><option value="green">Sage</option><option value="blue">Midnight</option></select></div></div><label class="check"><input id="dew" type="checkbox"> Morning dew details</label></details>
+<details class="section workshop"><summary>Find their flower <span>Personality studio</span></summary><p class="micro">Choose the qualities that remind you of them. We'll make a symbolic bouquet.</p><div class="themes" id="traits"></div><button class="secondary wide" id="trait-build">Arrange their personality ↗</button><p class="micro" id="trait-result"></p></details>
+<div class="section"><div class="panel-title"><h2>03 / Make it personal</h2><span>Optional</span></div><label for="occasion">Occasion</label><select id="occasion"><option value="">Just because</option><option value="birthday">Birthday</option><option value="friendship">Friendship</option><option value="thanks">Thank you</option><option value="love">Affection</option><option value="sorry">Apology</option><option value="cheer">Cheer up</option></select><button class="iconbtn wide" id="occasion-apply">Use occasion inspiration</button><div class="fieldrow"><div><label for="to">To</label><input id="to" maxlength="40" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="40" placeholder="Your name" autocomplete="off"></div></div><div class="message-field"><label for="note">A little note</label><textarea id="note" maxlength="240" placeholder="Something you wish you could say in flowers..."></textarea><div class="count" id="count">0 / 240</div></div><label for="secret">A secret letter (optional)</label><textarea id="secret" maxlength="420" placeholder="A little more, tucked inside the bouquet…"></textarea><div class="count" id="secret-count">0 / 420</div><label class="check"><input type="checkbox" id="reveal"> Optional: open an envelope before the flowers</label></div>
+<div class="section"><div class="panel-title"><h2>04 / Set the mood</h2><span>Backdrop</span></div><div class="themes" id="themes"></div><div class="fieldrow mood-fields"><div><label for="effect">Atmosphere</label><select id="effect"><option value="none">Still life</option><option value="petals">Falling petals</option><option value="pollen">Golden pollen</option><option value="rain">Soft rain</option><option value="butterflies">Butterflies</option></select></div><div><label for="music">Soundscape</label><select id="music"><option value="none">Silent</option><option value="calm">Quiet garden</option><option value="bright">Sunday sunshine</option><option value="dream">Moonlit keys</option></select></div></div><div class="fieldrow mood-fields"><div><label for="quality">Rendering quality (this device)</label><select id="quality"><option value="auto">Adaptive</option><option value="low">Battery saver</option><option value="high">Fine detail</option></select></div><div><label>Motion & sound</label><button class="secondary wide" id="preview-sound">Preview music</button></div></div></div>
+<div class="actions"><button class="primary" id="create">Create gift link ↗</button><button class="secondary" id="download">Save gift HTML</button><button class="secondary" id="surprise">Surprise me ✳</button></div><button class="secondary wide" id="preview-gift">Preview the optional envelope</button><details class="section workshop"><summary>My garden <span>Saved on this device</span></summary><button id="save-history" class="secondary wide">Save this arrangement</button><div id="history-list"></div></details><p class="fineprint">No account or server. Anyone with the link can read the gift, including its secret letter. Saved arrangements stay in this browser. PNG and video exports are still-life postcards (no music or secret letter).</p>
 </section>
-<section class="stage-wrap" aria-label="Flower preview"><div class="mobile-pick" id="mobile-pick"></div><div class="stage-top"><span class="smallcaps" id="preview-label">Live arrangement</span><span class="smallcaps" id="mode-label">01 / 3D botanical</span></div><div class="stage" id="stage" data-theme="forest"><div class="stage-label"><span>HERBARIUM<br><i>of little things</i></span><span class="issue" id="plate">PLATE 01</span></div><div class="orb"></div><div class="canvas-zone" id="canvas-zone" tabindex="0" aria-label="Rotate flower with arrow keys, zoom with plus or minus"><canvas id="gl" aria-label="Interactive rotating flower arrangement"></canvas><div class="fallback" id="fallback" aria-hidden="true"></div></div><div class="studio-caption" id="specimen-caption">BOTANICAL STUDY / LIVE</div><div class="stage-foot"><h2 id="bouquet-title">The rose bouquet</h2><p id="meaning">A little love, in full bloom.</p></div></div><div class="stage-controls"><p id="hint">Drag to turn · ± to look closer</p><div class="controlbuttons"><button class="iconbtn" id="spin" aria-pressed="true">Ⅱ Pause</button><button class="iconbtn" id="reset">↺ Reset</button><div class="zoom-controls"><button class="iconbtn" id="zoom-out" aria-label="Zoom out">−</button><button class="iconbtn" id="zoom-in" aria-label="Zoom in">+</button></div><button class="iconbtn" id="photo">↓ PNG</button></div></div><div class="mobile-actions"><button class="secondary" id="personalize">Personalize ↓</button><button class="primary" id="quick-share">Create gift link ↗</button></div><article class="gift-card" id="gift-card"><div class="smallcaps">A note tucked between the stems</div><h3 id="card-to">For someone special,</h3><p id="card-note">Here's a little something to brighten your day.</p><div class="signature" id="card-from">With love.</div></article><div class="receiver-actions"><button class="primary" id="make-own">Send flowers back ↗</button><button class="secondary" id="forward">Share this gift</button></div></section>
+<section class="stage-wrap" aria-label="Flower preview"><div class="mobile-pick" id="mobile-pick"></div><div class="stage-top"><span class="smallcaps" id="preview-label">Live arrangement</span><span class="smallcaps" id="mode-label">01 / 3D botanical</span></div><div class="stage" id="stage" data-theme="forest"><div class="stage-label"><span>HERBARIUM<br><i>of little things</i></span><span class="issue" id="plate">PLATE 01</span></div><div class="gift-top"><div class="gift-dedication"><span>A LITTLE GARDEN, JUST FOR YOU</span><strong id="gift-dedication">For you.</strong></div><div class="gift-tools"><button id="gift-spin" class="gift-tool" aria-pressed="false" aria-label="Start rotation" title="Rotate flowers">▷</button><button id="gift-full" class="gift-tool" aria-label="Enter device fullscreen" title="Fullscreen">⛶</button></div></div><div class="orb"></div><div class="atmosphere" id="atmosphere" aria-hidden="true"></div><div class="canvas-zone" id="canvas-zone" tabindex="0" aria-label="Rotate flower with arrow keys, zoom with plus or minus"><canvas id="gl" aria-label="Interactive 3D flower arrangement"></canvas><div class="fallback" id="fallback" aria-hidden="true"></div></div><div class="studio-caption" id="specimen-caption">BOTANICAL STUDY / LIVE</div><div class="stage-foot"><h2 id="bouquet-title">The rose bouquet</h2><p id="meaning">A little love, in full bloom.</p></div><div class="gift-bottom"><button id="read-gift" class="gift-note-button">✉ &nbsp; A little note <span>↗</span></button><span class="gift-touch" id="gift-touch">Drag the flowers to explore</span></div></div><div id="gift-details-home"><div id="gift-details"><div class="stage-controls"><p id="hint">Drag to turn · ± to look closer</p><div class="controlbuttons"><button class="iconbtn" id="spin" aria-pressed="false">▷ Rotate</button><button class="iconbtn" id="reset">↺ Reset</button><div class="zoom-controls"><button class="iconbtn" id="zoom-out" aria-label="Zoom out">−</button><button class="iconbtn" id="zoom-in" aria-label="Zoom in">+</button></div><button class="iconbtn" id="photo">↓ PNG</button></div></div><div class="mobile-actions"><button class="secondary" id="personalize">Personalize ↓</button><button class="primary" id="quick-share">Create gift link ↗</button></div><div class="extra-controls"><button class="iconbtn" id="sound-toggle" hidden>♫ Play music</button><button class="iconbtn" id="video">↓ Animated video</button><button class="iconbtn" id="stage-share">Create gift link ↗</button><button class="iconbtn" id="replay" hidden>↺ Open again</button></div><article class="gift-card" id="gift-card"><div class="smallcaps">A note tucked between the stems</div><h3 id="card-to">For someone special,</h3><p id="card-note">Here's a little something to brighten your day.</p><div class="signature" id="card-from">With love.</div><details id="letter" hidden><summary>✉ A secret letter</summary><p id="letter-text"></p></details><div class="meaning-list" id="meaning-list"></div><p class="meaning-detail" id="meaning-detail" aria-live="polite"></p></article><div class="receiver-actions"><button class="primary" id="make-own">Send flowers back ↗</button><button class="secondary" id="forward">Share this gift</button></div></div></div></section>
 </main><footer>Petalpost · Hand-coded flowers, sent with feeling. <span id="year"></span></footer>
-<dialog id="share-dialog"><h2>Your flowers are ready.</h2><p id="share-help">Send this link to someone special. It opens directly to their bouquet.</p><label for="share-url">Gift link</label><input id="share-url" readonly><div class="actions"><button class="primary" id="copy-link">Copy link</button><button class="secondary" id="native-share">Share ↗</button><button class="secondary" id="close-dialog">Close</button></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="gift-note-dialog" aria-label="Your personal flower gift"><div class="note-dialog-head"><span>A NOTE BETWEEN THE STEMS</span><button class="iconbtn" id="close-gift-note" aria-label="Back to the flowers">× &nbsp; Back to flowers</button></div><div id="gift-details-slot"></div></dialog><dialog id="share-dialog"><h2>Your flowers are ready.</h2><p id="share-help">Send this link to someone special. It opens to your personalized garden.</p><label for="share-url">Gift link</label><input id="share-url" readonly><div class="actions"><button class="primary" id="copy-link">Copy link</button><button class="secondary" id="native-share">Share ↗</button><button class="secondary" id="close-dialog">Close</button><button class="secondary" id="qr-toggle">Show QR code</button></div><div id="qr-area" hidden><canvas id="qr" aria-label="Gift QR code"></canvas><p id="qr-note">Scan to open this gift.</p><button class="secondary wide" id="qr-save">Download QR PNG</button></div></dialog><dialog id="envelope" aria-labelledby="envelope-title"><div class="envelope-paper"><div class="eyebrow">A delivery from Petalpost</div><div class="envelope-graphic"><span>✿</span></div><h2 id="envelope-title">Something for you.</h2><p id="envelope-from"></p><button class="primary wide" id="open-gift">Break the seal & open</button><p class="micro">Some flowers never wilt.</p></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase. MIT license. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+window.PetalQR=(function(){const mods={"QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function load(id){id=id.replace(/^\.\//,'').replace(/\.js$/,'');if(cache[id])return cache[id].exports;const m=cache[id]={exports:{}};mods[id](m,m.exports,load);return m.exports}return load("index")})();
+</script>
 <script>
 'use strict';
 const originalHTML='<!doctype html>\n'+document.documentElement.outerHTML;
@@ -46,34 +1342,37 @@ const types=[
  {id:'daisy',name:'Daisies',tag:'Friendship',title:'A field of daisies',meaning:'The sweetest things are often the simplest.',color:'#f4ead1'},
  {id:'cherry',name:'Cherry blossoms',tag:'Wonder',title:'A little spring',meaning:'A reminder to enjoy the little things.',color:'#f5b3d0'},
  {id:'mixed',name:'The wild bunch',tag:'A bit of everything',title:'The wild bunch',meaning:'A whole garden of little feelings.',color:'#e4aa79'}];
-const moods=[['forest','Forest','#44634c'],['rose','Blush','#b66b85'],['midnight','Midnight','#526c9e'],['cream','Golden','#c2a16a'],['ink','Noir','#77738d'],['ivory','Sage','#9da18a']];
+const moods=[['forest','Forest','#44634c'],['rose','Blush','#b66b85'],['midnight','Midnight','#526c9e'],['cream','Golden','#c2a16a'],['ink','Noir','#77738d'],['ivory','Sage','#9da18a'],['moon','Moonlight','#7e91c2'],['rain','Rainy window','#6b9398'],['sunset','Sunset','#e3a16b'],['studio','Gallery','#cbb9a1']];
 const getType=id=>types.find(x=>x.id===id)||types[0];
-const defaults=()=>({v:1,f:['rose'],t:'forest',to:'',from:'',n:'',a:'bouquet',m:'natural'});
-function sanitize(x){if(!x||x.v!==1||!Array.isArray(x.f))throw Error('Invalid gift');const f=[...new Set(x.f.filter(id=>types.some(t=>t.id===id)))].slice(0,5);if(!f.length)throw Error('No flowers');return{v:1,f:f.includes('mixed')?['mixed']:f,t:moods.some(m=>m[0]===x.t)?x.t:'forest',to:typeof x.to==='string'?x.to.slice(0,40):'',from:typeof x.from==='string'?x.from.slice(0,40):'',n:typeof x.n==='string'?x.n.slice(0,240):'',a:x.a==='stem'&&f.length===1&&f[0]!=='mixed'?'stem':'bouquet',m:x.m==='stardust'?'stardust':'natural'}}
+const palettes3={natural:null,blush:['#8e2756','#ff9fbf'],scarlet:['#5c081c','#ef414f'],cream:['#b19b76','#fff4dc'],violet:['#4a307b','#cbb0ff'],gold:['#a96919','#ffde68'],blue:['#31528e','#a9d5ff'],peach:['#ad4934','#ffd0a4']};
+const options3={w:['raffia','paper','silk','ivory','none'],r:['gold','pink','green','blue'],e:['none','petals','pollen','rain','butterflies'],music:['none','calm','bright','dream']};
+const defaults=()=>({v:3,f:['rose'],t:'forest',to:'',from:'',n:'',a:'bouquet',m:'natural',c:{},q:{},w:'raffia',r:'gold',e:'none',music:'none',l:'',reveal:false,dew:true});
+function sanitize(x){if(!x||![1,3].includes(x.v)||!Array.isArray(x.f))throw Error('Invalid gift');const f=[...new Set(x.f.filter(id=>types.some(t=>t.id===id)))].slice(0,5);if(!f.length)throw Error('No flowers');const d=defaults();d.f=f.includes('mixed')?['mixed']:f;d.t=moods.some(m=>m[0]===x.t)?x.t:'forest';for(const [k,max] of [['to',40],['from',40],['n',240],['l',420]])d[k]=typeof x[k]==='string'?x[k].slice(0,max):'';d.a=x.a==='stem'&&d.f.length===1&&d.f[0]!=='mixed'?'stem':'bouquet';d.m=x.m==='stardust'?'stardust':'natural';for(const k of Object.keys(options3))if(options3[k].includes(x[k]))d[k]=x[k];for(const t of types.filter(t=>t.id!=='mixed')){if(x.c&&Object.hasOwn(palettes3,x.c[t.id]))d.c[t.id]=x.c[t.id];if(x.q&&Number.isInteger(x.q[t.id]))d.q[t.id]=Math.max(1,Math.min(7,x.q[t.id]));}d.reveal=x.v===3&&x.reveal===true;d.dew=x.v===3&&x.dew===true;return d}
 function pack(s){const bytes=new TextEncoder().encode(JSON.stringify(s));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function unpack(s){if(!s||s.length>5000||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Bad link');const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return sanitize(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0)))))}
+function unpack(s){if(!s||s.length>7000||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Bad link');const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return sanitize(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0)))))}
 let state=defaults(),receiver=false,invalid=false,mixMode=false;try{const incoming=location.hash.startsWith('#gift=')?location.hash.slice(6):document.querySelector('meta[name=petal-gift]').content;if(incoming){state=unpack(incoming);receiver=true;mixMode=state.f.length>1}}catch(e){invalid=true}
 function flowerIcon(id){const t=getType(id),c=t.color;let petals='';const n=id==='sunflower'?12:id==='rose'?9:id==='lavender'?6:id==='tulip'?5:7;for(let i=0;i<n;i++){const a=i*360/n;petals+=`<ellipse cx="20" cy="10.5" rx="4.3" ry="8" fill="${c}" stroke="#fff" stroke-opacity=".17" transform="rotate(${a} 20 20)"/>`}return `<svg viewBox="0 0 40 40" aria-hidden="true">${petals}<circle cx="20" cy="20" r="5.5" fill="${id==='sunflower'?'#75492c':id==='rose'?'#9e304a':'#e4bd69'}"/></svg>`}
 function renderControls(){ $('flowers').innerHTML=types.map(t=>`<button class="flower-option" data-flower="${t.id}" aria-pressed="false">${flowerIcon(t.id)}<span><strong>${t.name}</strong><small>${t.tag}</small></span></button>`).join('');$('themes').innerHTML=moods.map(m=>`<button class="theme" data-mood="${m[0]}" aria-pressed="false"><i class="swatch" style="background:${m[2]}"></i>${m[1]}</button>`).join('');$('mobile-pick').innerHTML=types.map(t=>`<button class="quick" data-flower="${t.id}" aria-pressed="false">${flowerIcon(t.id)}${t.name}</button>`).join('');const choose=e=>{const b=e.target.closest('[data-flower]');if(!b)return;const id=b.dataset.flower;if(!mixMode){state.f=[id];if(id==='mixed')state.a='bouquet';sync(true);return}if(id==='mixed'){state.f=['mixed']}else if(state.f.includes(id)){if(state.f.length===1)return;state.f=state.f.filter(x=>x!==id)}else{if(state.f.length>=5){toast('Choose up to five varieties.');return}state.f=state.f.filter(x=>x!=='mixed').concat(id)}sync(true)};$('flowers').addEventListener('click',choose);$('mobile-pick').addEventListener('click',choose);$('mix-mode').onclick=()=>{mixMode=!mixMode;if(mixMode)state.a='bouquet';if(!mixMode&&state.f.length>1)state.f=[state.f[0]];sync(true);toast(mixMode?'Mix up to five flower varieties.':'Single variety mode.')};$('arrange').onchange=()=>{state.a=$('arrange').value;if(state.a==='stem'){state.f=[state.f[0]==='mixed'?'rose':state.f[0]];mixMode=false}sync(true)};$('art-mode').onchange=()=>{state.m=$('art-mode').value;sync(true)};$('themes').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(b){state.t=b.dataset.mood;sync(false)}});for(const [id,key] of [['to','to'],['from','from'],['note','n']]){$(id).addEventListener('input',()=>{state[key]=$(id).value;sync(false)})}}
 let toastTimer;function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3400)}
 function title(){return state.f.length===1?getType(state.f[0]).title:'A garden of your own'}
 function meaning(){return state.f.length===1?getType(state.f[0]).meaning:'Different blooms, one little gesture.'}
-function sync(rebuild){document.body.classList.toggle('receiver',receiver);document.querySelectorAll('[data-flower]').forEach(b=>b.setAttribute('aria-pressed',state.f.includes(b.dataset.flower)));document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',state.t===b.dataset.mood));$('selected-count').textContent=mixMode?state.f.length+' selected · max 5':'Choose one bouquet';$('mix-mode').setAttribute('aria-pressed',mixMode);$('mix-mode').textContent=mixMode?'✓ Mixing':'＋ Mix varieties';$('stage').dataset.theme=state.t;$('arrange').value=state.a;$('art-mode').value=state.m;$('specimen-caption').textContent=(state.m==='stardust'?'STARDUST':'BOTANICAL STUDY')+' / '+(state.a==='stem'?'SINGLE SPECIMEN':'HAND-TIED');$('bouquet-title').textContent=title();$('meaning').textContent=meaning();$('plate').textContent='PLATE '+String(types.indexOf(getType(state.f[0]))+1).padStart(2,'0');$('card-to').textContent=state.to.trim()?'For '+state.to.trim()+',':'For someone special,';$('card-note').textContent=state.n.trim()||"Here's a little something to brighten your day.";$('card-from').textContent=state.from.trim()?'— '+state.from.trim():'With love.';$('count').textContent=state.n.length+' / 240';$('preview-label').textContent=receiver?'A delivery just for you':'Live arrangement';$('to').value=state.to;$('from').value=state.from;$('note').value=state.n;document.title=receiver?'Flowers for '+(state.to.trim()||'you')+' — Petalpost':'Petalpost — Flowers that travel';if(rebuild)buildArrangement()}
+function sync(rebuild){document.body.classList.toggle('receiver',receiver);syncGiftLayout();document.querySelectorAll('[data-flower]').forEach(b=>b.setAttribute('aria-pressed',state.f.includes(b.dataset.flower)));document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',state.t===b.dataset.mood));$('selected-count').textContent=mixMode?state.f.length+' selected · max 5':'Choose one bouquet';$('mix-mode').setAttribute('aria-pressed',mixMode);$('mix-mode').textContent=mixMode?'✓ Mixing':'＋ Mix varieties';$('stage').dataset.theme=state.t;$('arrange').value=state.a;$('art-mode').value=state.m;$('specimen-caption').textContent=(state.m==='stardust'?'STARDUST':'BOTANICAL STUDY')+' / '+(state.a==='stem'?'SINGLE SPECIMEN':'HAND-TIED');$('bouquet-title').textContent=title();$('meaning').textContent=meaning();$('plate').textContent='PLATE '+String(types.indexOf(getType(state.f[0]))+1).padStart(2,'0');$('card-to').textContent=state.to.trim()?'For '+state.to.trim()+',':'For someone special,';$('card-note').textContent=state.n.trim()||"Here's a little something to brighten your day.";$('card-from').textContent=state.from.trim()?'— '+state.from.trim():'With love.';$('count').textContent=state.n.length+' / 240';$('preview-label').textContent=receiver?'A delivery just for you':'Live arrangement';$('to').value=state.to;$('from').value=state.from;$('note').value=state.n;document.title=receiver?'Flowers for '+(state.to.trim()||'you')+' — Petalpost':'Petalpost — Flowers that travel';if(rebuild)buildArrangement();sync3(rebuild)}
 // Geometry: parametric surfaces in world space. No models, images or libraries are loaded.
 const PI=Math.PI,TAU=PI*2,add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)}
 function seedRng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 let verts=[],rng=seedRng(12);const rand=(a,b)=>a+(b-a)*rng();
 function vertex(p,n,c){verts.push(...p,...n,...c)}
-function surface(fn,nu,nv,col){if(soft){nu=Math.max(3,Math.ceil(nu*.72));nv=Math.max(3,Math.ceil(nv*.72))}const pts=[],norms=[],colors=[];for(let i=0;i<=nu;i++){const row=[],ns=[],cs=[];for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,p=fn(u,v),du=sub(fn(Math.min(1,u+.001),v),fn(Math.max(0,u-.001),v)),dv=sub(fn(u,Math.min(1,v+.001)),fn(u,Math.max(0,v-.001)));let n=unit(cross(du,dv));if(Math.hypot(...n)<.1)n=[0,0,1];row.push(p);ns.push(n);cs.push(typeof col==='function'?col(u,v):col)}pts.push(row);norms.push(ns);colors.push(cs)}const emit=(i,j)=>vertex(pts[i][j],norms[i][j],colors[i][j]);for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){emit(i,j);emit(i+1,j);emit(i+1,j+1);emit(i,j);emit(i+1,j+1);emit(i,j+1)}}
+function surface(fn,nu,nv,col){if(soft||quality==='low'){const scale=quality==='low'?.54:quality==='high'?1:.82;nu=Math.max(3,Math.ceil(nu*scale));nv=Math.max(3,Math.ceil(nv*scale))}const pts=[],norms=[],colors=[];for(let i=0;i<=nu;i++){const row=[],ns=[],cs=[];for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,p=fn(u,v),du=sub(fn(Math.min(1,u+.001),v),fn(Math.max(0,u-.001),v)),dv=sub(fn(u,Math.min(1,v+.001)),fn(u,Math.max(0,v-.001)));let n=unit(cross(du,dv));if(Math.hypot(...n)<.1)n=[0,0,1];row.push(p);ns.push(n);cs.push(typeof col==='function'?col(u,v):col)}pts.push(row);norms.push(ns);colors.push(cs)}const emit=(i,j)=>vertex(pts[i][j],norms[i][j],colors[i][j]);for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){emit(i,j);emit(i+1,j);emit(i+1,j+1);emit(i,j);emit(i+1,j+1);emit(i,j+1)}}
 function frame(n){const N=unit(n),U=unit(cross(Math.abs(N[1])>.95?[1,0,0]:[0,1,0],N)),V=cross(N,U);return[N,U,V]}
-function petal(c,n,a,o){const [N,U,V]=frame(n),R=add(mul(U,Math.cos(a)),mul(V,Math.sin(a))),T=add(mul(U,-Math.sin(a)),mul(V,Math.cos(a)));const {inner=0,len,width,base=0,rise=0,cup=0,tip=0,ruffle=0,colors,notch=0,steps=17,shape=.68,roll=0,veins=1,spot=0}=o;const [dark,light]=colors.map(rgb);const phase=rand(0,TAU),warm=rand(.94,1.05);const surfaceFn=(t,v)=>{const q=v*2-1,edge=Math.abs(q),w=width*Math.pow(Math.max(0,Math.sin(PI*t)),shape)*(1+.045*Math.sin(12*t+phase)+.035*Math.cos(25*t+q*3+phase));const radial=inner+len*t-notch*Math.pow(t,6)*(1-edge)-roll*len*Math.pow(t,5);const z=base+rise*Math.sin(t*PI*.85)+tip*t*t+cup*q*q*Math.sin(PI*t)+ruffle*Math.sin(t*PI*5+q*7+phase)*Math.pow(t,2)*(.35+.65*edge)+.007*len*Math.sin(q*16+phase+t*5)*Math.sin(PI*t);return add(c,add(mul(R,radial),add(mul(T,q*w),mul(N,z))))};surface(surfaceFn,steps,steps<9?7:13,(t,v)=>{const q=v*2-1,e=Math.abs(q),stripes=Math.pow(.5+.5*Math.cos(q*(22+12*t)+2*Math.sin(t*5)+phase),12)*Math.sin(PI*t),midrib=Math.exp(-q*q*100)*Math.sin(PI*t),shade=clamp(.10+.78*Math.pow(t,.76)+.08*e-.10*veins*stripes+.055*midrib,0,1);let col=mix(dark,light,shade);const speck=spot&&t<.66&&t>.15&&Math.sin(t*85+phase+q*24)*Math.cos(q*51-t*35)>.74;return mul(speck?mix(col,dark,.72):col,warm*(.91+.09*Math.sin(t*PI*.7)))})}
+let activeTint=null,dewBudget=0;
+function petal(c,n,a,o){const [N,U,V]=frame(n),R=add(mul(U,Math.cos(a)),mul(V,Math.sin(a))),T=add(mul(U,-Math.sin(a)),mul(V,Math.cos(a)));const {inner=0,len,width,base=0,rise=0,cup=0,tip=0,ruffle=0,colors,notch=0,steps=17,shape=.68,roll=0,veins=1,spot=0}=o;const [dark,light]=(activeTint||colors).map(rgb);const phase=rand(0,TAU),warm=rand(.94,1.05);const surfaceFn=(t,v)=>{const q=v*2-1,edge=Math.abs(q),w=width*Math.pow(Math.max(0,Math.sin(PI*t)),shape)*(1+.045*Math.sin(12*t+phase)+.035*Math.cos(25*t+q*3+phase));const radial=inner+len*t-notch*Math.pow(t,6)*(1-edge)-roll*len*Math.pow(t,5);const z=base+rise*Math.sin(t*PI*.85)+tip*t*t+cup*q*q*Math.sin(PI*t)+ruffle*Math.sin(t*PI*5+q*7+phase)*Math.pow(t,2)*(.35+.65*edge)+.004*len*Math.sin(q*16+phase+t*5)*Math.sin(PI*t)+.0007*len*Math.sin(q*42+t*17+phase)*Math.sin(PI*t);return add(c,add(mul(R,radial),add(mul(T,q*w),mul(N,z))))};surface(surfaceFn,steps+((quality==='high'&&!soft)?5:0),steps<9?7:15,(t,v)=>{const q=v*2-1,e=Math.abs(q),stripes=Math.pow(.5+.5*Math.cos(q*(22+12*t)+2*Math.sin(t*5)+phase),12)*Math.sin(PI*t),midrib=Math.exp(-q*q*100)*Math.sin(PI*t),shade=clamp(.10+.78*Math.pow(t,.76)+.08*e-.10*veins*stripes+.055*midrib,0,1);let col=mix(dark,light,shade);const speck=spot&&t<.66&&t>.15&&Math.sin(t*85+phase+q*24)*Math.cos(q*51-t*35)>.74;return mul(speck?mix(col,dark,.72):col,warm*(.91+.09*Math.sin(t*PI*.7))*(.98+.018*Math.sin(t*93+q*76+phase))) });if(state.dew&&dewBudget>0&&len>.30&&Math.sin(phase*17)>.74){dewBudget--;const p=surfaceFn(.57,.57),size=.012+len*.022;ellipsoid(add(p,mul(N,size*.50)),[size,size*.82,size*.65],[.69,.82,.83],N,6);ellipsoid(add(p,mul(N,size*1.06)),[size*.32,size*.25,size*.18],'#f6f8ee',N,5)}}
 function ellipsoid(c,sz,col,normal=[0,0,1],res=8){const [N,U,V]=frame(normal),color=typeof col==='string'?rgb(col):col;surface((t,v)=>{const a=PI*t,b=TAU*v;return add(c,add(mul(N,sz[2]*Math.cos(a)),add(mul(U,sz[0]*Math.sin(a)*Math.cos(b)),mul(V,sz[1]*Math.sin(a)*Math.sin(b)))))},res,res*2,(t,v)=>mul(color,.87+.13*Math.sin(PI*t)))}
 function tube(path,r,color,steps=20,sides=7){const col=rgb(color);surface((t,v)=>{const p=path(t),d=unit(sub(path(Math.min(1,t+.002)),path(Math.max(0,t-.002)))),[N,U,V]=frame(d),a=TAU*v;return add(p,mul(add(mul(U,Math.cos(a)),mul(V,Math.sin(a))),r*(1-.32*t)))},steps,sides,(t,v)=>mul(col,.85+.15*Math.sin(v*TAU)))}
 function bez(a,b,c,t){return add(add(mul(a,(1-t)**2),mul(b,2*t*(1-t))),mul(c,t*t))}
 function leaf(c,d,length,width,color='#45864d',kind='normal'){const D=unit(d),S=unit(cross(D,Math.abs(D[2])>.95?[0,1,0]:[0,0,1])),N=unit(cross(S,D)),co=rgb(color),ph=rand(0,TAU);const path=(t,v)=>{const q=2*v-1,e=Math.abs(q),serr=kind==='smooth'?0:.065*Math.sin(PI*t*19),w=width*Math.pow(Math.max(0,Math.sin(PI*t)),.83)*(1+serr*e);return add(c,add(mul(D,length*t),add(mul(S,w*q),mul(N,.10*Math.sin(PI*t)*(1-.9*e)-.065*t*t+.012*Math.sin(t*24+ph)*e*e))))};surface(path,23,13,(t,v)=>{const q=Math.abs(2*v-1),main=Math.exp(-q*q*150),branch=Math.pow(.5+.5*Math.cos((t-q*.23)*TAU*7),18)*Math.sin(PI*t)*q;return mix(mul(co,.60+.36*Math.sin(PI*t)+.13*Math.cos(v*PI)),mul(co,1.50),clamp(.40*main+.23*branch,0,1))});tube(t=>path(t,.5),.0045,'#78935a',13,4)}
-function stem(base,c,scale,i,id){const bend=[c[0]*.38+rand(-.12,.12),-.48,c[2]*.45+.13*Math.sin(i)],path=t=>bez(base,bend,c,t);tube(path,.019*scale,id==='cherry'?'#76604c':'#537e43',24,9);const long=id==='tulip'||id==='lavender';for(let j=0;j<(id==='rose'?3:2);j++){let t=.29+j*.22+rand(-.055,.055),p=path(t),sign=(i+j)%2?1:-1,d=[sign*(long?.36:.85),long?.91:.55,rand(-.55,.65)];if(id==='rose'){const joint=add(p,mul(unit(d),.16*scale));tube(t=>mix(p,joint,t),.007*scale,'#64844d',6,5);leaf(joint,d,.29*scale,.10*scale,'#427745');for(let k of [-1,1])leaf(mix(p,joint,.64),[d[0]*.56,k*.42+.28,d[2]+k*.5],.22*scale,.075*scale,'#427745')}else leaf(p,d,rand(.43,.69)*scale*(long?1.3:1),rand(.075,.13)*scale*(id==='lavender'?.38:1),j?'#5a9156':'#3e7541',long?'smooth':'normal')}}
-function rose(c,n,s){const palettes=[['#5b0d27','#c9415e'],['#77102e','#f07188'],['#891331','#e75070'],['#79102b','#da3f62'],['#510b20','#b5294b'],['#49091d','#aa2344']];for(let k=0;k<6;k++){const L=[.51,.46,.38,.29,.20,.125][k]*s,W=[.29,.265,.225,.17,.115,.07][k]*s,count=[8,9,10,8,7,5][k];for(let i=0;i<count;i++){petal(c,n,i*TAU/count+k*.49+rand(-.09,.09),{inner:[.05,.04,.03,.02,.012,.005][k]*s,len:L*rand(.92,1.08),width:W*rand(.91,1.07),base:k*.037*s,rise:(.055+k*.012)*s,tip:(.04+k*.043)*s,cup:(.095+k*.009)*s,ruffle:.018*s,roll:k<2?.15:.24,shape:.43,colors:palettes[k],steps:21})}}ellipsoid(add(c,mul(n,.25*s)),[.028*s,.028*s,.045*s],'#80142e',n,7);const [N,U,V]=frame(n);for(let j=0;j<5;j++){const a=j*TAU/5,rad=add(mul(U,Math.cos(a)),mul(V,Math.sin(a)));leaf(add(c,mul(N,-.032*s)),add(rad,mul(N,.05)),.23*s,.047*s,'#527444')}}
+function stem(base,c,scale,i,id){const bend=[c[0]*.38+rand(-.12,.12),-.48,c[2]*.45+.13*Math.sin(i)],path=t=>bez(base,bend,c,t);tube(path,.019*scale,id==='cherry'?'#76604c':'#537e43',24,9);const long=id==='tulip'||id==='lavender';for(let j=0;j<(id==='rose'?3:2);j++){let t=.29+j*.22+rand(-.055,.055);if(state.a!=='stem'&&!['raffia','none'].includes(state.w))t=Math.min(.91,.69+j*.10+rand(-.025,.025));let p=path(t),sign=(i+j)%2?1:-1,d=[sign*(long?.36:.85),long?.91:.55,rand(-.55,.65)];if(id==='rose'){const joint=add(p,mul(unit(d),.16*scale));tube(t=>mix(p,joint,t),.007*scale,'#64844d',6,5);leaf(joint,d,.29*scale,.10*scale,'#427745');for(let k of [-1,1])leaf(mix(p,joint,.64),[d[0]*.56,k*.42+.28,d[2]+k*.5],.22*scale,.075*scale,'#427745')}else leaf(p,d,rand(.43,.69)*scale*(long?1.3:1),rand(.075,.13)*scale*(id==='lavender'?.38:1),j?'#5a9156':'#3e7541',long?'smooth':'normal')}}
+function rose(c,n,s){const palettes=[['#5b0d27','#c9415e'],['#77102e','#f07188'],['#891331','#e75070'],['#79102b','#da3f62'],['#510b20','#b5294b'],['#49091d','#aa2344']];for(let k=0;k<6;k++){const L=[.51,.46,.38,.29,.20,.125][k]*s,W=[.29,.265,.225,.17,.115,.07][k]*s,count=[8,9,10,8,7,5][k];for(let i=0;i<count;i++){petal(c,n,i*TAU/count+k*.49+rand(-.09,.09),{inner:[.05,.04,.03,.02,.012,.005][k]*s,len:L*rand(.92,1.08),width:W*rand(.91,1.07),base:k*.039*s,rise:(.068+k*.015)*s,tip:(.055+k*.042)*s,cup:(.112+k*.009)*s,ruffle:.011*s,roll:k<2?.15:.24,shape:.47,colors:palettes[k],steps:26})}}ellipsoid(add(c,mul(n,.25*s)),[.028*s,.028*s,.045*s],'#80142e',n,7);const [N,U,V]=frame(n);for(let j=0;j<5;j++){const a=j*TAU/5,rad=add(mul(U,Math.cos(a)),mul(V,Math.sin(a)));leaf(add(c,mul(N,-.032*s)),add(rad,mul(N,.05)),.23*s,.047*s,'#527444')}}
 function sunflower(c,n,s){for(let row=0;row<2;row++){const num=row?28:23;for(let i=0;i<num;i++)petal(c,n,i*TAU/num+row*.13,{inner:.16*s,len:(row?.36:.45)*s*rand(.88,1.12),width:(row?.068:.081)*s,base:row*.025*s,rise:.06*s,tip:(row?.025:-.065)*s,cup:.025*s,ruffle:.007*s,colors:row?['#e89a16','#ffdb48']:['#d58412','#ffd343']})}ellipsoid(add(c,mul(n,.035*s)),[.205*s,.205*s,.10*s],'#754320',n,12);const [N,U,V]=frame(n);for(let i=0;i<155;i++){const r=.19*s*Math.sqrt(i/155),a=i*2.39996,p=add(c,add(mul(U,r*Math.cos(a)),add(mul(V,r*Math.sin(a)),mul(N,.13*s-.065*s*(r/(.20*s))**2))));ellipsoid(p,[.016*s,.016*s,.012*s],i%3===0?'#c2903b':i%2?'#9a602b':'#51341c',n,4)}}
 function tulip(c,n,s){const axis=unit(add(mul(n,.38),[0,.95,0]));for(let row=0;row<2;row++)for(let i=0;i<3;i++)petal(c,axis,i*TAU/3+row*PI/3,{inner:.013*s,len:(row?.28:.34)*s,width:.25*s,base:row*.023*s,rise:.03*s,tip:(row?.47:.43)*s,cup:.13*s,roll:.30,shape:.42,ruffle:.007*s,colors:row?['#8a254b','#ffd3d5']:['#a22e54','#f28aa5'],steps:23});ellipsoid(add(c,mul(axis,.09*s)),[.075*s,.075*s,.08*s],'#a4a15e',axis,7);const [N,U,V]=frame(axis);for(let i=0;i<6;i++){const a=i*TAU/6,p=add(c,add(mul(N,.18*s),add(mul(U,.06*s*Math.cos(a)),mul(V,.06*s*Math.sin(a)))));tube(t=>mix(add(c,mul(N,.04*s)),p,t),.008*s,'#d0ac67',6,5);ellipsoid(p,[.013*s,.014*s,.029*s],'#6a3c2c',N,5)}}
 function lily(c,n,s){for(let row=0;row<2;row++)for(let i=0;i<3;i++)petal(c,n,i*TAU/3+row*PI/3,{inner:.035*s,len:.58*s,width:(row?.16:.135)*s,base:row*.012*s,rise:.16*s,tip:-.14*s,cup:.07*s,ruffle:.025*s,spot:1,shape:.58,colors:row?['#b32e51','#ffb1a4']:['#a62d4e','#f17c83']});const [N,U,V]=frame(n);for(let i=0;i<6;i++){let a=i*TAU/6,r=add(mul(U,Math.cos(a)),mul(V,Math.sin(a))),p=add(c,add(mul(N,.31*s),mul(r,.105*s)));tube(t=>bez(c,add(c,mul(N,.22*s)),p,t),.009*s,'#e6c75c',8,5);ellipsoid(p,[.022*s,.035*s,.018*s],'#e7a044',n,5)}ellipsoid(add(c,mul(N,.34*s)),[.02*s,.02*s,.04*s],'#d3d78a',n,5)}
@@ -84,37 +1383,72 @@ function cherry(c,n,s){const [N,U,V]=frame(n);for(let i=0;i<7;i++){const a=i*TAU
 function lavender(c,n,s){const axis=unit([n[0]*.55,.94,n[2]*.25]);const [N,U,V]=frame(axis);tube(t=>add(c,mul(N,t*.69*s)),.013*s,'#597b4f',12,5);for(let k=0;k<9;k++){const r=(.11-.065*k/9)*s;for(let i=0;i<5;i++){const a=i*TAU/5+k*.85,D=add(mul(U,Math.cos(a)),mul(V,Math.sin(a))),p=add(c,add(mul(N,(.065+k*.065)*s),mul(D,r*.64)));ellipsoid(p,[.046*s,.055*s,.072*s],k%2?'#9a79d1':'#c0a1eb',unit(add(D,mul(N,.4))),5)}}}
 const bloom={rose,sunflower,tulip,lily,daisy,hydrangea,cherry,lavender};
 const layout=[[-.05,.91,.02],[-.64,.42,-.04],[.61,.40,.04],[-.29,.06,.43],[.34,.08,.42],[.12,.52,-.52],[-.46,.57,-.45]];
-function arrangement(){verts=[];rng=seedRng(9182);const ids=state.f[0]==='mixed'?['sunflower','lily','hydrangea','rose','daisy']:state.f;let list=ids.length===1?Array(ids[0]==='lavender'?7:ids[0]==='tulip'?5:3).fill(ids[0]):ids.length===2?[ids[0],ids[1],ids[0],ids[1],ids[0]]:ids.length===3?[...ids,ids[1],ids[2]]:[...ids];if(state.a==='stem')list=[ids[0]];const isLav=state.a!=='stem'&&ids.length===1&&ids[0]==='lavender';for(let i=0;i<list.length;i++){const id=list[i],l=layout[i];let c=[l[0],l[1],l[2]];if(list.length===1)c=[0,.67,0];if(list.length===3){c=[l[0]*1.02,l[1]+.10,l[2]]}if(isLav)c=[(i-3)*.19,.49+Math.sin(i*.8)*.26,(i%2)*.24-.1];if(id==='lavender'&&!isLav)c[1]-=.18;const n=unit([c[0]*.85,.30+(i%3)*.12,i>=5?-.7:1]);const s=(list.length===1?1.53:list.length===3?1.10:list.length===5?.98:.92)*(id==='lavender'?1.05:1);const base=[(i-(list.length-1)/2)*.041,-1.53+rand(-.03,.04),.02*rand(-1,1)];stem(base,c,s,i,id);bloom[id](c,n,s)}
+function arrangement(){verts=[];rng=seedRng(9182);dewBudget=24;activeTint=null;const ids=state.f[0]==='mixed'?['sunflower','lily','hydrangea','rose','daisy']:state.f;let list=ids.length===1?Array(ids[0]==='lavender'?7:ids[0]==='tulip'?5:3).fill(ids[0]):ids.length===2?[ids[0],ids[1],ids[0],ids[1],ids[0]]:ids.length===3?[...ids,ids[1],ids[2]]:[...ids];if(ids.some(id=>state.q[id])){list=[];const desired=ids.map(id=>state.q[id]||1);for(let round=0;round<7&&list.length<7;round++)for(let i=0;i<ids.length&&list.length<7;i++)if(desired[i]>round)list.push(ids[i]);}if(state.a==='stem')list=[ids[0]];const isLav=state.a!=='stem'&&ids.length===1&&ids[0]==='lavender'&&list.length===7;for(let i=0;i<list.length;i++){const id=list[i],l=layout[i];let c=[l[0],l[1],l[2]];if(list.length===1)c=[0,.67,0];if(list.length===3){c=[l[0]*1.02,l[1]+.10,l[2]]}if(isLav)c=[(i-3)*.19,.49+Math.sin(i*.8)*.26,(i%2)*.24-.1];if(id==='lavender'&&!isLav)c[1]-=.18;const n=unit([c[0]*.85,.30+(i%3)*.12,i>=5?-.7:1]);const s=(list.length===1?1.53:list.length<=3?1.10:list.length<=5?.98:.92)*(id==='lavender'?1.05:1);const base=[(i-(list.length-1)/2)*.041,-1.53+rand(-.03,.04),.02*rand(-1,1)];stem(base,c,s,i,id);activeTint=palettes3[state.c[id]]||null;bloom[id](c,n,s);activeTint=null}
 // A small raffia ribbon around the gathered stems.
-if(state.a!=='stem'){
-for(let i=0;i<3;i++){const y=-1.24+i*.025;tube(t=>[.13*Math.cos(t*TAU),y+.012*Math.sin(t*TAU),.10*Math.sin(t*TAU)],.014,'#c9a974',20,6)}
-for(let side of [-1,1]){tube(t=>[side*.24*Math.sin(t*PI),-1.2+.08*Math.sin(t*TAU),.10+.12*Math.sin(t*PI)],.018,'#d4b681',15,6);tube(t=>[side*(.04+.24*t),-1.23-.28*t,.11+.05*Math.sin(t*PI)],.014,'#d4b681',11,6)}
+if(state.a!=='stem'&&state.w!=='none'){
+const rc={gold:'#d4b681',pink:'#da7698',green:'#89a67c',blue:'#6c91b5'}[state.r];
+if(state.w!=='raffia'){const paper=rgb({paper:'#b99569',silk:'#d89eae',ivory:'#e8dcc1'}[state.w]);for(let i=0;i<3;i++){const a=i*TAU/3;surface((t,v)=>{const th=a+(v-.5)*2.5+t*.19;const radius=.10+.50*t*t;return [Math.cos(th)*radius,-1.45+t*(.96+.12*Math.cos(th*3))+.07*Math.sin(v*PI)*t,Math.sin(th)*radius*.78]},22,20,(t,v)=>mul(paper,.82+.12*Math.sin(t*PI)+.13*Math.sin(v*PI)+.012*Math.sin(t*92+v*60)));}}
+for(let i=0;i<3;i++){const y=-1.24+i*.025;tube(t=>[.13*Math.cos(t*TAU),y+.012*Math.sin(t*TAU),.10*Math.sin(t*TAU)],.014,rc,20,6)}
+for(let side of [-1,1]){tube(t=>[side*.24*Math.sin(t*PI),-1.2+.08*Math.sin(t*TAU),.10+.12*Math.sin(t*PI)],.018,rc,15,6);tube(t=>[side*(.04+.24*t),-1.23-.28*t,.11+.05*Math.sin(t*PI)],.014,rc,11,6)}
 }return new Float32Array(verts)}
 // Minimal WebGL renderer, with two-sided petal lighting and an orthographic turntable.
-const canvas=$('gl');let soft=false,softCanvas=null,softCtx=null,softData=null,softTime=0,gl=null,program,buffer,loc={},vertexCount=0,angle=.13,tilt=0,zoom=1,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,last=0,dirty=true,frameId=0;
+const canvas=$('gl');let soft=false,softCanvas=null,softCtx=null,softData=null,softTime=0,gl=null,program,buffer,loc={},vertexCount=0,angle=.13,tilt=0,zoom=1,spinning=false,drag=null,last=0,dirty=true,frameId=0;
 function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
 function initGL(){try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false});if(!gl)throw Error('WebGL unavailable');program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 aPos;attribute vec3 aNorm;attribute vec3 aColor;uniform float uAngle,uTilt,uAspect,uScale,uArt,uPixel;varying vec3 vNormal,vColor,vPos,vObject;vec3 rot(vec3 p){float c=cos(uAngle),s=sin(uAngle);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);float x=cos(uTilt),y=sin(uTilt);return vec3(p.x,x*p.y-y*p.z,y*p.y+x*p.z);}void main(){vec3 p=rot(aPos);vNormal=rot(aNorm);vColor=aColor;vPos=p;vObject=aPos;float w=1.0-p.z*.085;gl_Position=vec4(p.x/(uScale*uAspect),p.y/uScale,-p.z/5.0,w);gl_PointSize=clamp(uPixel*(1.1+.6*fract(sin(dot(aPos,vec3(12.9898,78.233,39.425)))*43758.5453))/w,1.0,4.0);}`));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 vNormal,vColor,vPos,vObject;uniform float uArt;void main(){vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;vec3 L=normalize(vec3(-.57,.83,1.0)),F=normalize(vec3(.83,-.25,.5)),B=normalize(vec3(.25,.5,-1.0)),V=normalize(vec3(-vPos.xy*.085,1.0));float nd=dot(n,L),diff=max(nd,0.0),fill=max(dot(n,F),0.0),trans=max(dot(-n,L),0.0);float rim=pow(1.0-abs(dot(n,V)),2.5);float satin=pow(max(dot(n,normalize(L+V)),0.0),25.0);float back=max(dot(n,B),0.0);float grain=fract(sin(dot(vObject*153.0,vec3(13.17,7.91,3.53)))*4315.6);vec3 col=pow(max(vColor,vec3(.002)),vec3(1.55));vec3 c=col*(.41+.88*diff+.25*fill+.18*back)+col*vec3(.36,.20,.11)*trans+vec3(.12,.105,.084)*satin+col*.22*rim;c=pow(max(c,vec3(0.0)),vec3(.645));c*=.96+.075*grain;if(uArt>.5){float r=length(gl_PointCoord-.5);if(r>.5)discard;c=clamp(c*1.18+vec3(.06,.05,.03),0.0,1.0);gl_FragColor=vec4(c,1.0-smoothstep(.15,.5,r));}else gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(const [name,offset] of [['aPos',0],['aNorm',12],['aColor',24]]){const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,offset)}for(const n of ['uAngle','uTilt','uAspect','uScale','uArt','uPixel'])loc[n]=gl.getUniformLocation(program,n);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);return true}catch(e){console.warn('Petalpost fallback:',e);gl=null;initSoft();return false}}
-function fallbackArt(){const ids=state.f[0]==='mixed'?['sunflower','lily','hydrangea','rose','daisy']:state.f;const fs=ids.length===1?[ids[0],ids[0],ids[0]]:ids;let paths='',heads='';for(let i=0;i<fs.length;i++){const x=200+(i-(fs.length-1)/2)*57,y=70+(i%2)*46,c=getType(fs[i]).color,n=fs[i]==='sunflower'?13:fs[i]==='rose'?9:7;paths+=`<path d="M200 320 Q${x} 205 ${x} ${y}" stroke="#79a36e" stroke-width="5" fill="none"/><path d="M${(x+200)/2} 205 q-45 -35 -57 -8 q28 23 57 8" fill="#4f8752"/>`;let p='';for(let j=0;j<n;j++)p+=`<ellipse cx="0" cy="-24" rx="16" ry="27" fill="${c}" stroke="#fff" stroke-opacity=".25" transform="rotate(${j*360/n})"/>`;heads+=`<g transform="translate(${x} ${y})">${p}<circle r="15" fill="${fs[i]==='sunflower'?'#805026':'#d6a955'}"/></g>`}return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">${paths}${heads}<path d="M185 286 Q153 259 166 285 Q180 304 200 286 Q226 262 235 280 Q224 299 200 286 L225 326 M200 286 L176 326" stroke="#d4b681" stroke-width="4" fill="none"/></svg>`}
+function fallbackArt(){const ids=state.f[0]==='mixed'?['sunflower','lily','hydrangea','rose','daisy']:state.f;const fs=ids.length===1?[ids[0],ids[0],ids[0]]:ids;let paths='',heads='';for(let i=0;i<fs.length;i++){const x=200+(i-(fs.length-1)/2)*57,y=70+(i%2)*46,c=(palettes3[state.c[fs[i]]]||[])[1]||getType(fs[i]).color,n=fs[i]==='sunflower'?13:fs[i]==='rose'?9:7;paths+=`<path d="M200 320 Q${x} 205 ${x} ${y}" stroke="#79a36e" stroke-width="5" fill="none"/><path d="M${(x+200)/2} 205 q-45 -35 -57 -8 q28 23 57 8" fill="#4f8752"/>`;let p='';for(let j=0;j<n;j++)p+=`<ellipse cx="0" cy="-24" rx="16" ry="27" fill="${c}" stroke="#fff" stroke-opacity=".25" transform="rotate(${j*360/n})"/>`;heads+=`<g transform="translate(${x} ${y})">${p}<circle r="15" fill="${fs[i]==='sunflower'?'#805026':'#d6a955'}"/></g>`}return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">${paths}${heads}<path d="M185 286 Q153 259 166 285 Q180 304 200 286 Q226 262 235 280 Q224 299 200 286 L225 326 M200 286 L176 326" stroke="#d4b681" stroke-width="4" fill="none"/></svg>`}
 function initSoft(){softCanvas=document.createElement('canvas');softCtx=softCanvas.getContext('2d');soft=!!softCtx;document.body.classList.toggle('software',soft);document.body.classList.toggle('no-webgl',!soft);$('hint').textContent=soft?'Drag to turn · ± to zoom':'Illustrated view · 3D unavailable';$('mode-label').textContent=soft?'02 / smooth canvas 3D':'03 / botanical illustration'}
 function dustPoints(data){const rng=seedRng(4601),out=[];let area=0;const areas=new Float32Array(data.length/27);for(let i=0,j=0;i<data.length;i+=27,j++){const a=[data[i+9]-data[i],data[i+10]-data[i+1],data[i+11]-data[i+2]],b=[data[i+18]-data[i],data[i+19]-data[i+1],data[i+20]-data[i+2]];area+=areas[j]=Math.hypot(...cross(a,b))*.5}const rate=42000/(area||1);for(let i=0,j=0;i<data.length;i+=27,j++){const n=areas[j]*rate;for(let k=0,count=Math.floor(n)+(rng()<n%1?1:0);k<count;k++){const r=Math.sqrt(rng()),q=rng(),a=1-r,b=r*(1-q),c=r*q;for(let f=0;f<9;f++)out.push(a*data[i+f]+b*data[i+9+f]+c*data[i+18+f])}}return new Float32Array(out)}
 function buildArrangement(){ $('fallback').replaceChildren();if(soft){$('fallback').append(softCanvas);softData=arrangement();if(state.m==='stardust')softData=dustPoints(softData);verts=[];dirty=true;render();return}if(!gl)$('fallback').innerHTML=fallbackArt();if(gl){let data=arrangement();if(state.m==='stardust')data=dustPoints(data);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);vertexCount=data.length/9;verts=[];dirty=true;render()} }
 // CPU rasterizer: smooth per-vertex lighting and real depth testing for browsers without WebGL.
-let raster=null;function renderSoft(){if(!softData||!softCtx)return;const rect=softCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.25,850/Math.max(rect.width,rect.height)),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(softCanvas.width!==w||softCanvas.height!==h){softCanvas.width=w;softCanvas.height=h;raster=null}const ctx=softCtx;if(!raster||raster.w!==w||raster.h!==h)raster={w,h,image:ctx.createImageData(w,h),depth:new Float32Array(w*h)};const pixels=raster.image.data,depth=raster.depth;pixels.fill(0);depth.fill(-1e9);const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt),scale=h*zoom/(2*Math.max(1.77,1.32/(w/h))),d=softData,point=state.m==='stardust';function projected(k){const x=ca*d[k]+sa*d[k+2],z=-sa*d[k]+ca*d[k+2],y=ct*d[k+1]-st*z,zz=st*d[k+1]+ct*z,inv=1/(1-.085*zz),nx=ca*d[k+3]+sa*d[k+5],q=ca*d[k+5]-sa*d[k+3],ny=ct*d[k+4]-st*q,nz=st*d[k+4]+ct*q;return [w/2+x*scale*inv,h/2-y*scale*inv,zz,nx,ny,nz,d[k+6],d[k+7],d[k+8]]}function shade(p,sign){const mag=Math.hypot(p[3],p[4],p[5])||1,nx=p[3]*sign/mag,ny=p[4]*sign/mag,nz=p[5]*sign/mag,nd=-.41*nx+.59*ny+.70*nz,lit=.48+.63*Math.max(nd,0)+.19*Math.max(0,.81*nx-.24*ny+.53*nz)+.12*Math.max(0,.2*nx+.45*ny-.87*nz),rim=(1-Math.abs(nz))**2,spec=Math.pow(Math.max(0,-.23*nx+.32*ny+.92*nz),24)*.07,trans=Math.max(0,-nd)*.10;for(let j=6;j<9;j++)p[j]=Math.max(0,Math.min(255,255*(p[j]*(lit+trans*(j===6?1:.55))+.025*rim+spec)))}function put(i,z,r,g,b,alpha=255){if(z<=depth[i])return;depth[i]=z;i*=4;pixels[i]=r;pixels[i+1]=g;pixels[i+2]=b;pixels[i+3]=alpha}if(point){for(let k=0;k<d.length;k+=9){const p=projected(k);shade(p,p[5]<0?-1:1);const x=Math.round(p[0]),y=Math.round(p[1]);if(x<0||x>=w||y<0||y>=h)continue;put(y*w+x,p[2],p[6]*1.25,p[7]*1.25,p[8]*1.25,230);if(x+1<w)put(y*w+x+1,p[2],p[6],p[7],p[8],100)}}else{for(let k=0;k<d.length;k+=27){const A=projected(k),B=projected(k+9),C=projected(k+18),x0=A[0],y0=A[1],x1=B[0],y1=B[1],x2=C[0],y2=C[1],area=(x1-x0)*(y2-y0)-(y1-y0)*(x2-x0);if(Math.abs(area)<.0001)continue;const minX=Math.max(0,Math.ceil(Math.min(x0,x1,x2)-.5)),maxX=Math.min(w-1,Math.floor(Math.max(x0,x1,x2)-.5)),minY=Math.max(0,Math.ceil(Math.min(y0,y1,y2)-.5)),maxY=Math.min(h-1,Math.floor(Math.max(y0,y1,y2)-.5));if(minX>maxX||minY>maxY)continue;const inv=1/area,sign=area<0?1:-1;shade(A,sign);shade(B,sign);shade(C,sign);const da=(y1-y2)*inv,db=(y2-y0)*inv;for(let y=minY;y<=maxY;y++){const py=y+.5,px=minX+.5;let a=((x1-px)*(y2-py)-(y1-py)*(x2-px))*inv,b=((x2-px)*(y0-py)-(y2-py)*(x0-px))*inv;for(let x=minX;x<=maxX;x++,a+=da,b+=db){const c=1-a-b;if(a<-.00001||b<-.00001||c<-.00001)continue;const z=a*A[2]+b*B[2]+c*C[2];put(y*w+x,z,a*A[6]+b*B[6]+c*C[6],a*A[7]+b*B[7]+c*C[7],a*A[8]+b*B[8]+c*C[8])}}}}ctx.putImageData(raster.image,0,0);dirty=false;softTime=performance.now()}
+let raster=null;function renderSoft(){if(!softData||!softCtx)return;const rect=softCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,quality==='low'?.75:quality==='high'?1.45:1.15,(quality==='low'?500:quality==='high'?1000:780)/Math.max(rect.width,rect.height)),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(softCanvas.width!==w||softCanvas.height!==h){softCanvas.width=w;softCanvas.height=h;raster=null}const ctx=softCtx;if(!raster||raster.w!==w||raster.h!==h)raster={w,h,image:ctx.createImageData(w,h),depth:new Float32Array(w*h)};const pixels=raster.image.data,depth=raster.depth;pixels.fill(0);depth.fill(-1e9);const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt),scale=h*zoom/(2*Math.max(1.77,1.32/(w/h))),d=softData,point=state.m==='stardust';function projected(k){const x=ca*d[k]+sa*d[k+2],z=-sa*d[k]+ca*d[k+2],y=ct*d[k+1]-st*z,zz=st*d[k+1]+ct*z,inv=1/(1-.085*zz),nx=ca*d[k+3]+sa*d[k+5],q=ca*d[k+5]-sa*d[k+3],ny=ct*d[k+4]-st*q,nz=st*d[k+4]+ct*q;return [w/2+x*scale*inv,h/2-y*scale*inv,zz,nx,ny,nz,d[k+6],d[k+7],d[k+8]]}function shade(p,sign){const mag=Math.hypot(p[3],p[4],p[5])||1,nx=p[3]*sign/mag,ny=p[4]*sign/mag,nz=p[5]*sign/mag,nd=-.41*nx+.59*ny+.70*nz,lit=.48+.63*Math.max(nd,0)+.19*Math.max(0,.81*nx-.24*ny+.53*nz)+.12*Math.max(0,.2*nx+.45*ny-.87*nz),rim=(1-Math.abs(nz))**2,spec=Math.pow(Math.max(0,-.23*nx+.32*ny+.92*nz),24)*.07,trans=Math.max(0,-nd)*.10;for(let j=6;j<9;j++)p[j]=Math.max(0,Math.min(255,255*(p[j]*(lit+trans*(j===6?1:.55))+.025*rim+spec)))}function put(i,z,r,g,b,alpha=255){if(z<=depth[i])return;depth[i]=z;i*=4;pixels[i]=r;pixels[i+1]=g;pixels[i+2]=b;pixels[i+3]=alpha}if(point){for(let k=0;k<d.length;k+=9){const p=projected(k);shade(p,p[5]<0?-1:1);const x=Math.round(p[0]),y=Math.round(p[1]);if(x<0||x>=w||y<0||y>=h)continue;put(y*w+x,p[2],p[6]*1.25,p[7]*1.25,p[8]*1.25,230);if(x+1<w)put(y*w+x+1,p[2],p[6],p[7],p[8],100)}}else{for(let k=0;k<d.length;k+=27){const A=projected(k),B=projected(k+9),C=projected(k+18),x0=A[0],y0=A[1],x1=B[0],y1=B[1],x2=C[0],y2=C[1],area=(x1-x0)*(y2-y0)-(y1-y0)*(x2-x0);if(Math.abs(area)<.0001)continue;const minX=Math.max(0,Math.ceil(Math.min(x0,x1,x2)-.5)),maxX=Math.min(w-1,Math.floor(Math.max(x0,x1,x2)-.5)),minY=Math.max(0,Math.ceil(Math.min(y0,y1,y2)-.5)),maxY=Math.min(h-1,Math.floor(Math.max(y0,y1,y2)-.5));if(minX>maxX||minY>maxY)continue;const inv=1/area,sign=area<0?1:-1;shade(A,sign);shade(B,sign);shade(C,sign);const da=(y1-y2)*inv,db=(y2-y0)*inv;for(let y=minY;y<=maxY;y++){const py=y+.5,px=minX+.5;let a=((x1-px)*(y2-py)-(y1-py)*(x2-px))*inv,b=((x2-px)*(y0-py)-(y2-py)*(x0-px))*inv;for(let x=minX;x<=maxX;x++,a+=da,b+=db){const c=1-a-b;if(a<-.00001||b<-.00001||c<-.00001)continue;const z=a*A[2]+b*B[2]+c*C[2];put(y*w+x,z,a*A[6]+b*B[6]+c*C[6],a*A[7]+b*B[7]+c*C[7],a*A[8]+b*B[8]+c*C[8])}}}}ctx.putImageData(raster.image,0,0);dirty=false;softTime=performance.now()}
 
-function render(){if(soft){renderSoft();return}if(!gl)return;const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;dirty=true}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform1f(loc.uAngle,angle);gl.uniform1f(loc.uTilt,tilt);gl.uniform1f(loc.uAspect,w/h);gl.uniform1f(loc.uScale,Math.max(1.77,1.32/(w/h))/zoom);gl.uniform1f(loc.uArt,state.m==='stardust'?1:0);gl.uniform1f(loc.uPixel,dpr);gl.drawArrays(state.m==='stardust'?gl.POINTS:gl.TRIANGLES,0,vertexCount);dirty=false}
-function animate(now){const dt=Math.min((now-last)/1000||0,.05);last=now;if(!document.hidden&&(gl||soft)&&(spinning&&!drag||dirty)){if(spinning&&!drag)angle+=dt*.42;if(!soft||dirty||now-softTime>100)render()}frameId=requestAnimationFrame(animate)}
-function spinUI(){ $('spin').textContent=spinning?'Ⅱ Pause':'▷ Rotate';$('spin').setAttribute('aria-pressed',spinning)}
-$('spin').onclick=()=>{spinning=!spinning;spinUI()};$('reset').onclick=()=>{angle=.13;tilt=0;zoom=1;dirty=true;render()};const zone=$('canvas-zone');function setZoom(d){zoom=clamp(zoom+d,.75,1.65);dirty=true;render()}$('zoom-in').onclick=()=>setZoom(.15);$('zoom-out').onclick=()=>setZoom(-.15);zone.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key))return;e.preventDefault();if(e.key==='+'||e.key==='=')setZoom(.15);else if(e.key==='-')setZoom(-.15);else{angle+=(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0)*.14;tilt=clamp(tilt+(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)*.10,-.5,.5);dirty=true;render()}});zone.addEventListener('pointerdown',e=>{if((!gl&&!soft)||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};zone.setPointerCapture(e.pointerId)});zone.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;angle+=(e.clientX-drag.x)*.012;tilt=clamp(tilt+(e.clientY-drag.y)*.005,-.5,.5);drag.x=e.clientX;drag.y=e.clientY;dirty=true;render()});for(const evt of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(evt,()=>{drag=null});window.addEventListener('resize',()=>{dirty=true;render()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;initSoft();buildArrangement()});canvas.addEventListener('webglcontextrestored',()=>{if(initGL()){soft=false;softData=null;document.body.classList.remove('no-webgl','software');$('hint').textContent='Drag to turn · ± to look closer';$('mode-label').textContent='01 / 3D botanical';buildArrangement()}});
+function render(){if(soft){renderSoft();return}if(!gl)return;const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,quality==='low'?1:quality==='high'?2.5:1.8),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;dirty=true}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform1f(loc.uAngle,angle);gl.uniform1f(loc.uTilt,tilt);gl.uniform1f(loc.uAspect,w/h);gl.uniform1f(loc.uScale,Math.max(1.77,1.32/(w/h))/zoom);gl.uniform1f(loc.uArt,state.m==='stardust'?1:0);gl.uniform1f(loc.uPixel,dpr);gl.drawArrays(state.m==='stardust'?gl.POINTS:gl.TRIANGLES,0,vertexCount);dirty=false}
+function animate(now){const dt=Math.min((now-last)/1000||0,.05);last=now;if(!document.hidden&&!$('envelope').open&&(gl||soft)&&(spinning&&!drag||dirty)){if(spinning&&!drag)angle+=dt*.42;if(!soft||dirty||now-softTime>(quality==='low'?160:100))render()}frameId=requestAnimationFrame(animate)}
+function spinUI(){ $('spin').textContent=spinning?'Ⅱ Pause':'▷ Rotate';$('spin').setAttribute('aria-pressed',spinning);$('gift-spin').textContent=spinning?'Ⅱ':'▷';$('gift-spin').setAttribute('aria-pressed',spinning);$('gift-spin').setAttribute('aria-label',spinning?'Pause rotation':'Start rotation');$('gift-spin').title=spinning?'Pause rotation':'Rotate flowers'}
+$('spin').onclick=()=>{spinning=!spinning;spinUI()};$('gift-spin').onclick=$('spin').onclick;$('reset').onclick=()=>{angle=.13;tilt=0;zoom=1;dirty=true;render()};const zone=$('canvas-zone');function setZoom(d){zoom=clamp(zoom+d,.75,1.65);dirty=true;render()}$('zoom-in').onclick=()=>setZoom(.15);$('zoom-out').onclick=()=>setZoom(-.15);zone.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key))return;e.preventDefault();if(e.key==='+'||e.key==='=')setZoom(.15);else if(e.key==='-')setZoom(-.15);else{angle+=(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0)*.14;tilt=clamp(tilt+(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)*.10,-.5,.5);dirty=true;render()}});zone.addEventListener('pointerdown',e=>{if((!gl&&!soft)||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};zone.setPointerCapture(e.pointerId)});zone.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;angle+=(e.clientX-drag.x)*.012;tilt=clamp(tilt+(e.clientY-drag.y)*.005,-.5,.5);drag.x=e.clientX;drag.y=e.clientY;dirty=true;render()});for(const evt of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(evt,()=>{drag=null});window.addEventListener('resize',()=>{dirty=true;render()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;initSoft();buildArrangement()});canvas.addEventListener('webglcontextrestored',()=>{if(initGL()){soft=false;softData=null;document.body.classList.remove('no-webgl','software');$('hint').textContent='Drag to turn · ± to look closer';$('mode-label').textContent='01 / 3D botanical';buildArrangement()}});
 function cleanURL(){const u=new URL(location.href);u.hash='';u.search='';return u.href}
 function giftURL(){return cleanURL()+'#gift='+pack(state)}
-function showShare(){if(!/^https?:$/.test(location.protocol)){toast('Host index.html online to create a public link, or save the gift HTML.');return} $('share-url').value=giftURL();$('native-share').hidden=!navigator.share;$('share-dialog').showModal();$('share-url').focus();$('share-url').select()}
+function showShare(){if(!/^https?:$/.test(location.protocol)){toast('Host index.html online to create a public link, or save the gift HTML.');return} $('qr-area').hidden=true;$('qr-note').textContent='Scan to open this gift.';$('qr-save').hidden=true;$('share-url').value=giftURL();$('native-share').hidden=!navigator.share;$('share-dialog').showModal();$('share-url').focus();$('share-url').select()}
 async function copyLink(){const value=$('share-url').value;try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);toast('Gift link copied!')}catch{const el=$('share-url');el.focus();el.select();try{if(document.execCommand('copy'))toast('Gift link copied!');else toast('Select and copy the link manually.')}catch{toast('Select and copy the link manually.')}}}
 $('quick-share').onclick=showShare;$('personalize').onclick=()=>{$('to').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('to').focus({preventScroll:true})};$('create').onclick=showShare;$('forward').onclick=showShare;$('copy-link').onclick=copyLink;$('close-dialog').onclick=()=>$('share-dialog').close();$('native-share').onclick=async()=>{try{await navigator.share({title:'A little something for you',text:'I picked these flowers for you 🌷',url:$('share-url').value})}catch(e){if(e.name!=='AbortError')toast('Sharing unavailable. Copy the link instead.')}};
 function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 $('download').onclick=()=>{const html=originalHTML.replace(/(<meta name="petal-gift" content=")[^"]*(">)/,(_,a,b)=>a+pack(state)+b);saveBlob(new Blob([html],{type:'text/html;charset=utf-8'}),'petalpost-gift.html');toast('Your self-contained gift HTML is ready.')};
-function newGift(){state=defaults();receiver=false;mixMode=false;zoom=1;history.replaceState(null,'',cleanURL());document.querySelector('meta[name=petal-gift]').content='';angle=.13;tilt=0;sync(true);window.scrollTo({top:0,behavior:'auto'})}
-$('make-own').onclick=newGift;$('brand').onclick=e=>{e.preventDefault();newGift()};$('surprise').onclick=()=>{state.a='bouquet';state.f=[types[Math.floor(Math.random()*types.length)].id];state.t=moods[Math.floor(Math.random()*moods.length)][0];sync(true);toast('A little surprise, fresh from the garden.')};
+function newGift(){stopMusic();closeGiftNote();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});spinning=false;spinUI();$('letter').open=false;state=defaults();receiver=false;mixMode=false;zoom=1;history.replaceState(null,'',cleanURL());document.querySelector('meta[name=petal-gift]').content='';angle=.13;tilt=0;sync(true);window.scrollTo({top:0,behavior:'auto'})}
+$('make-own').onclick=newGift;$('brand').onclick=e=>{e.preventDefault();newGift()};$('surprise').onclick=()=>{state.a='bouquet';state.q={};state.c={};state.f=[types[Math.floor(Math.random()*types.length)].id];state.t=moods[Math.floor(Math.random()*moods.length)][0];sync(true);toast('A little surprise, fresh from the garden.')};
 function wrapText(ctx,txt,x,y,max,lineH,limit=5){let lines=[];for(const para of txt.split('\n')){let line='';for(const word of para.split(/\s+/)){let part=line?line+' '+word:word;if(ctx.measureText(part).width>max&&line){lines.push(line);line=word}else line=part;while(ctx.measureText(line).width>max&&line.length>1){let at=1;while(at<line.length&&ctx.measureText(line.slice(0,at+1)).width<=max)at++;lines.push(line.slice(0,at));line=line.slice(at)}}lines.push(line)}const shown=lines.slice(0,limit);if(lines.length>limit)shown[limit-1]=shown[limit-1].slice(0,-1)+'…';shown.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return y+shown.length*lineH}
 $('photo').onclick=async()=>{try{const out=document.createElement('canvas');out.width=1080;out.height=1440;const ctx=out.getContext('2d'),stage=$('stage'),style=getComputedStyle(stage);const gr=ctx.createRadialGradient(540,520,60,540,600,850);gr.addColorStop(0,style.getPropertyValue('--stage-a').trim());gr.addColorStop(1,style.getPropertyValue('--stage-b').trim());ctx.fillStyle=gr;ctx.fillRect(0,0,1080,1440);ctx.strokeStyle='#ffffff33';ctx.lineWidth=2;ctx.strokeRect(38,38,1004,1364);ctx.fillStyle='#eee6d1';ctx.textAlign='center';ctx.font='23px Georgia';ctx.fillText('P E T A L P O S T   /   H E R B A R I U M',540,95);if(gl||soft){render();const source=soft?softCanvas:canvas,ratio=source.width/source.height,h=Math.min(820,930/ratio),w=h*ratio;ctx.drawImage(source,(1080-w)/2,105+(820-h)/2,w,h)}else{const svg=new Blob([fallbackArt()],{type:'image/svg+xml'}),u=URL.createObjectURL(svg),img=new Image();try{await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=u});ctx.drawImage(img,140,110,800,760)}finally{URL.revokeObjectURL(u)}}ctx.font='italic 55px Georgia';ctx.fillText(title(),540,970,970);ctx.font='25px Georgia';ctx.fillText(meaning(),540,1015,950);ctx.fillStyle='#f0ead8';ctx.fillRect(87,1060,906,305);ctx.fillStyle='#26332a';ctx.font='33px Georgia';ctx.fillText($('card-to').textContent,540,1118,850);ctx.font='26px Georgia';const end=wrapText(ctx,$('card-note').textContent,540,1163,820,32,5);ctx.font='italic 24px Georgia';ctx.fillText($('card-from').textContent,540,Math.min(end+15,1340),830);out.toBlob(b=>{if(b)saveBlob(b,'petalpost.png');else toast('PNG export failed.')},'image/png')}catch(e){console.error(e);toast('Could not save the image on this device.')}};
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#gift=')){try{state=unpack(location.hash.slice(6));receiver=true;mixMode=state.f.length>1;angle=.13;tilt=0;sync(true)}catch{toast('This gift link is invalid or incomplete.')}}else if(!location.hash&&receiver){state=defaults();receiver=false;mixMode=false;sync(true)}});renderControls();initGL();sync(true);spinUI();$('year').textContent=new Date().getFullYear();requestAnimationFrame(animate);if(invalid)toast('This gift link is invalid or incomplete. Create a new one.');
+// V3 studio: all settings are local or carried in the gift payload.
+let quality='auto',designKey='',effectKey='',meaningKey='',soundCtx=null,soundTimer=null,soundMaster=null,soundTrack='',saved=[],selectedTraits=new Set();
+const colourSymbol={natural:'the traditional colour of this bloom',blush:'playfulness and tenderness',scarlet:'passion and confidence',cream:'sincerity and quiet care',violet:'creativity and admiration',gold:'joy and warmth',blue:'calm and trust',peach:'gratitude and kindness'};
+const traitMap={Playful:['daisy','gold'],Talkative:['sunflower','gold'],Stubborn:['tulip','scarlet'],Sassy:['rose','blush'],Dramatic:['lily','blush'],Intelligent:['lavender','violet'],Calm:['lavender','violet'],Kind:['hydrangea','peach'],Creative:['cherry','blush'],Loyal:['daisy','cream'],Confident:['lily','scarlet'],Adventurous:['sunflower','gold']};
+const occasions={birthday:{f:['sunflower','daisy'],t:'cream',e:'pollen',n:'Another year of you making the world brighter. Happy birthday!'},friendship:{f:['daisy','tulip'],t:'forest',e:'butterflies',n:'A little reminder that I am glad you exist.'},thanks:{f:['hydrangea','daisy'],t:'ivory',e:'none',n:'Thank you for the little things and the big ones.'},love:{f:['rose','tulip'],t:'rose',e:'petals',n:'If I could, I would send you flowers every day.'},sorry:{f:['tulip','lavender'],t:'studio',e:'none',n:'I am sorry. I hope we can grow something good from here.'},cheer:{f:['sunflower','cherry'],t:'sunset',e:'pollen',n:'Even the cloudy days deserve a little sunshine.'}};
+const flowerIds=()=>state.f[0]==='mixed'?['sunflower','lily','hydrangea','rose','daisy']:state.f;
+function quantities(){const ids=flowerIds();if(ids.some(id=>state.q[id])){const result=Object.fromEntries(ids.map(id=>[id,1]));let remain=7-ids.length;for(let round=1;round<7&&remain>0;round++)for(const id of ids)if(remain>0&&(state.q[id]||1)>round){result[id]++;remain--}return result;}if(ids.length===1)return {[ids[0]]:ids[0]==='lavender'?7:ids[0]==='tulip'?5:3};if(ids.length===2)return {[ids[0]]:3,[ids[1]]:2};if(ids.length===3)return {[ids[0]]:1,[ids[1]]:2,[ids[2]]:2};return Object.fromEntries(ids.map(id=>[id,1]))}
+function design(){const ids=flowerIds(),q=quantities(),key=JSON.stringify([ids,state.c,q,state.a]);if(key===designKey)return;designKey=key;const total=Object.values(q).reduce((a,b)=>a+b,0);$('flower-design').innerHTML='<p class="micro">'+(state.a==='stem'?'Single specimen · quantity locked':total+' stems · up to 7 per arrangement')+'</p>'+ids.map(id=>`<div class="design-row"><span class="design-name">${getType(id).name}<small>${getType(id).tag}</small></span><div><label for="c-${id}">Petal colour</label><select data-colour="${id}" id="c-${id}">${Object.keys(palettes3).map(c=>`<option value="${c}"${(state.c[id]||'natural')===c?' selected':''}>${c[0].toUpperCase()+c.slice(1)}</option>`).join('')}</select></div><div><label for="q-${id}">Stems</label><select data-qty="${id}" id="q-${id}" ${state.a==='stem'?'disabled':''}>${Array.from({length:state.a==='stem'?1:Math.max(1,7-total+q[id])},(_,i)=>`<option value="${i+1}"${(state.a==='stem'?1:q[id])===i+1?' selected':''}>${i+1}</option>`).join('')}</select></div></div>`).join('');}
+function sync3(rebuild){design();for(const [id,k] of [['wrapping','w'],['ribbon','r'],['effect','e'],['music','music']])$(id).value=state[k];$('secret').value=state.l;$('secret-count').textContent=state.l.length+' / 420';$('reveal').checked=state.reveal;$('dew').checked=state.dew;$('letter').hidden=!state.l.trim();$('letter-text').textContent=state.l;$('sound-toggle').hidden=state.music==='none';$('replay').hidden=!receiver||!state.reveal;if(soundTrack&&soundTrack!==state.music)stopMusic();const key=JSON.stringify([flowerIds(),state.c]);if(key!==meaningKey){meaningKey=key;$('meaning-list').innerHTML=flowerIds().map(id=>`<button class="meaning-chip" data-meaning="${id}" aria-pressed="false">${getType(id).name} · ${getType(id).tag}</button>`).join('');$('meaning-detail').textContent='Select a bloom to read its symbolic meaning.';}if(effectKey!==state.e){effectKey=state.e;atmosphere()}if(!receiver&&$('envelope').open)$('envelope').close();}
+function atmosphere(){const area=$('atmosphere');area.replaceChildren();if(state.e==='none')return;const r=seedRng(832),count=state.e==='rain'?35:state.e==='butterflies'?5:20;for(let i=0;i<count;i++){const el=document.createElement('span');el.className='float '+state.e;el.style.setProperty('--x',r()*100+'%');el.style.setProperty('--sz',6+r()*9+'px');el.style.setProperty('--duration',(state.e==='rain'?1+r()*2:6+r()*8)+'s');el.style.setProperty('--delay',-r()*12+'s');if(state.e==='butterflies')el.textContent='ʚɞ';area.append(el)}}
+function showEnvelope(){if($('envelope').open)return;closeGiftNote();if(receiver){spinning=false;spinUI();angle=.13;tilt=0;zoom=1;dirty=true;render();}$('envelope-title').textContent=state.to.trim()?'For '+state.to.trim()+'.':'Something for you.';$('envelope-from').textContent=state.from.trim()?'A little gift from '+state.from.trim():'Someone picked these flowers for you.';$('envelope').showModal();}
+function openEnvelope(){$('envelope').close();spinning=false;spinUI();dirty=true;$('stage').classList.remove('unfold');void $('stage').offsetWidth;$('stage').classList.add('unfold');$('letter').open=false;window.scrollTo({top:0,behavior:'auto'});if(receiver&&state.music!=='none')playMusic();if(receiver)$('read-gift').focus({preventScroll:true});}
+function stopMusic(){clearInterval(soundTimer);soundTimer=null;if(soundMaster){try{soundMaster.gain.setTargetAtTime(0,soundCtx.currentTime,.08)}catch{}}if(soundCtx){const old=soundCtx;setTimeout(()=>old.close().catch(()=>{}),350)}soundCtx=null;soundMaster=null;soundTrack='';$('sound-toggle').textContent='♫ Play music';$('preview-sound').textContent='Preview music'}
+async function playMusic(){if(state.music==='none'){toast('Choose a soundscape first.');return}if(soundTrack===state.music){stopMusic();return}stopMusic();try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error();soundCtx=new AC();await soundCtx.resume();soundMaster=soundCtx.createGain();soundMaster.gain.value=.13;soundMaster.connect(soundCtx.destination);soundTrack=state.music;const tunes={calm:[60,64,67,71,67,64,62,65,69,72,69,65],bright:[67,71,74,76,74,71,69,72,76,79,76,72],dream:[57,60,64,69,64,60,55,59,62,67,62,59]},notes=tunes[soundTrack],beat=soundTrack==='bright'?.44:soundTrack==='dream'?.76:.62;let i=0;function strike(){if(!soundCtx)return;const t=soundCtx.currentTime+.025,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type='sine';o.frequency.value=440*2**((notes[i++%notes.length]-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.65,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+beat*1.9);o.connect(g);g.connect(soundMaster);o.start(t);o.stop(t+beat*2)}strike();soundTimer=setInterval(strike,beat*1000);$('sound-toggle').textContent='Ⅱ Stop music';$('preview-sound').textContent='Stop music'}catch{stopMusic();toast('Music unavailable in this browser.')}}
+function readHistory(){try{const raw=JSON.parse(localStorage.getItem('petalpost-garden-v3')||'[]');saved=Array.isArray(raw)?raw.slice(0,20).filter(x=>x&&typeof x.p==='string'&&typeof x.name==='string'):[]}catch{saved=[]}}
+function persistHistory(){try{localStorage.setItem('petalpost-garden-v3',JSON.stringify(saved));return true}catch{toast('Local storage unavailable.');return false}}
+function historyUI(){const list=$('history-list');list.replaceChildren();if(!saved.length){const p=document.createElement('p');p.className='micro';p.textContent='No saved arrangements yet.';list.append(p)}saved.forEach((entry,i)=>{const row=document.createElement('div');row.className='history-row';const text=document.createElement('span');text.textContent=entry.name;const load=document.createElement('button'),del=document.createElement('button');load.className=del.className='iconbtn';load.textContent='Load';del.textContent='Remove';load.onclick=()=>{try{state=unpack(entry.p);receiver=false;mixMode=state.f.length>1;sync(true);toast('Arrangement restored.')}catch{toast('Saved gift is invalid.')}};del.onclick=()=>{saved.splice(i,1);persistHistory();historyUI()};row.append(text,load,del);list.append(row)})}
+function makeQR(){const area=$('qr-area');if(!area.hidden){area.hidden=true;return}area.hidden=false;try{const qr=new PetalQR(-1,1);qr.addData($('share-url').value);qr.make();const c=$('qr'),n=qr.getModuleCount(),size=Math.max(3,Math.floor(700/(n+8)));c.width=c.height=(n+8)*size;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#111';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(qr.isDark(r,col))ctx.fillRect((col+4)*size,(r+4)*size,size,size);c.hidden=false;$('qr-save').hidden=false;$('qr-note').textContent='Scan to open this gift.'}catch{$('qr').hidden=true;$('qr-save').hidden=true;$('qr-note').textContent='This link is too long for a QR code. Shorten the note or copy the link.'}}
+async function exportVideo(){const button=$('video');if(button.disabled)return;if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Video recording is not supported on this device. Try PNG.');return}const out=document.createElement('canvas');out.width=720;out.height=960;const ctx=out.getContext('2d');if(!ctx||(!soft&&!gl)){toast('A 3D renderer is required for video export.');return}let stream,rec,handle,completed=false;const oldAngle=angle,oldSpin=spinning;button.disabled=true;$('editor').inert=true;spinning=false;spinUI();try{const types=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];const mime=types.find(t=>MediaRecorder.isTypeSupported(t));stream=out.captureStream(20);rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const done=new Promise((resolve,reject)=>{rec.onstop=resolve;rec.onerror=()=>reject(Error('Recording failed'))});const cs=getComputedStyle($('stage')),start=performance.now(),duration=6000,source=()=>soft?softCanvas:canvas;function paint(now){const elapsed=Math.min(now-start,duration);angle=oldAngle+TAU*elapsed/duration;render();const g=ctx.createRadialGradient(360,300,20,360,480,650);g.addColorStop(0,cs.getPropertyValue('--stage-a').trim());g.addColorStop(1,cs.getPropertyValue('--stage-b').trim());ctx.fillStyle=g;ctx.fillRect(0,0,720,960);ctx.strokeStyle='#ffffff40';ctx.strokeRect(22,22,676,916);ctx.textAlign='center';ctx.fillStyle='#fff1dd';ctx.font='16px Georgia';ctx.fillText('P E T A L P O S T   /   E V E R L A S T I N G',360,62);const src=source(),ratio=src.width/src.height,h=Math.min(645,660/ratio),w=h*ratio;ctx.drawImage(src,(720-w)/2,75+(645-h)/2,w,h);ctx.font='italic 38px Georgia';ctx.fillText(title(),360,774,650);ctx.font='20px Georgia';ctx.fillText($('card-to').textContent,360,820,650);ctx.font='17px Georgia';ctx.fillText($('card-from').textContent,360,884,650);button.textContent='Recording '+Math.ceil((duration-elapsed)/1000)+'s';if(elapsed<duration)handle=requestAnimationFrame(paint);else if(rec.state==='recording')rec.stop()}rec.start();handle=requestAnimationFrame(paint);const timeout=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000);try{await done}finally{clearTimeout(timeout)}if(!chunks.length)throw Error();const type=rec.mimeType||chunks[0].type;saveBlob(new Blob(chunks,{type}),type.includes('mp4')?'petalpost.mp4':'petalpost.webm');completed=true;toast('Your animated bouquet is ready.')}catch(e){console.warn(e);toast('Video export failed. Try the PNG export instead.')}finally{cancelAnimationFrame(handle);if(rec&&rec.state==='recording')rec.stop();if(stream)stream.getTracks().forEach(t=>t.stop());angle=oldAngle;spinning=oldSpin;spinUI();dirty=true;render();$('editor').inert=false;button.disabled=false;button.textContent='↓ Animated video'}}
+function setup3(){try{const q=localStorage.getItem('petalpost-quality');if(['auto','low','high'].includes(q))quality=q}catch{}$('quality').value=quality;$('quality').onchange=()=>{quality=$('quality').value;try{localStorage.setItem('petalpost-quality',quality)}catch{}sync(true)};
+$('flower-design').onchange=e=>{const c=e.target.dataset.colour,q=e.target.dataset.qty;if(c){state.c[c]=e.target.value;sync(true)}else if(q){state.q={...quantities(),[q]:Number(e.target.value)};sync(true)}};
+for(const [id,k,rebuild] of [['wrapping','w',true],['ribbon','r',true],['effect','e',false],['music','music',false]])$(id).onchange=()=>{state[k]=$(id).value;sync(rebuild)};for(const [id,k,rebuild] of [['dew','dew',true],['reveal','reveal',false]])$(id).onchange=()=>{state[k]=$(id).checked;sync(rebuild)};$('secret').oninput=()=>{state.l=$('secret').value;sync(false)};
+$('traits').innerHTML=Object.keys(traitMap).map(t=>`<button class="theme" data-trait="${t}" aria-pressed="false">${t}</button>`).join('');$('traits').onclick=e=>{const b=e.target.closest('[data-trait]');if(!b)return;const t=b.dataset.trait;if(selectedTraits.has(t))selectedTraits.delete(t);else if(selectedTraits.size<5)selectedTraits.add(t);else return toast('Choose up to five traits.');b.setAttribute('aria-pressed',selectedTraits.has(t))};$('trait-build').onclick=()=>{if(!selectedTraits.size)return toast('Choose at least one personality trait.');const entries=[...selectedTraits].map(t=>[t,...traitMap[t]]);state.f=[...new Set(entries.map(x=>x[1]))];state.c=Object.fromEntries(entries.map(x=>[x[1],x[2]]));state.q={};state.a='bouquet';state.t=selectedTraits.has('Sassy')||selectedTraits.has('Dramatic')?'rose':'forest';mixMode=state.f.length>1;const desc=entries.map(([t,id])=>t+' → '+getType(id).name).join(' · ');$('trait-result').textContent=desc;if(!state.n.trim())state.n='A bouquet inspired by your personality: '+[...selectedTraits].join(', ')+'.';sync(true);toast('Your personality bouquet is ready.')};
+$('occasion-apply').onclick=()=>{const preset=occasions[$('occasion').value];if(!preset)return toast('Pick an occasion, or design freely.');state.f=[...preset.f];state.t=preset.t;state.e=preset.e;state.a='bouquet';state.q={};state.c={};mixMode=true;if(!state.n.trim())state.n=preset.n;sync(true);toast('Occasion inspiration applied. Existing note preserved.')};$('meaning-list').onclick=e=>{const b=e.target.closest('[data-meaning]');if(!b)return;document.querySelectorAll('[data-meaning]').forEach(el=>el.setAttribute('aria-pressed',el===b));const t=getType(b.dataset.meaning);const color=state.c[t.id]||'natural';$('meaning-detail').textContent=t.name+' · '+t.tag+'. '+t.meaning+' '+(color==='natural'?'':color[0].toUpperCase()+color.slice(1)+' evokes '+colourSymbol[color]+'.')};
+$('preview-gift').onclick=showEnvelope;$('replay').onclick=showEnvelope;$('open-gift').onclick=openEnvelope;$('envelope').addEventListener('cancel',e=>{e.preventDefault();openEnvelope()});$('sound-toggle').onclick=playMusic;$('preview-sound').onclick=playMusic;document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundTrack)stopMusic()});$('qr-toggle').onclick=makeQR;$('qr-save').onclick=()=>$('qr').toBlob(blob=>{if(blob)saveBlob(blob,'petalpost-qr.png')});$('video').onclick=exportVideo;$('stage-share').onclick=showShare;readHistory();historyUI();$('save-history').onclick=()=>{const p=pack(state);saved=[{p,name:(state.to.trim()?'For '+state.to.trim():title())+' · '+new Date().toLocaleDateString()},...saved.filter(x=>x.p!==p)].slice(0,20);if(persistHistory())toast('Saved to this device.');historyUI()};$('brand').addEventListener('click',()=>{stopMusic();$('letter').open=false;selectedTraits.clear();document.querySelectorAll('[data-trait]').forEach(el=>el.setAttribute('aria-pressed','false'));$('trait-result').textContent=''});}
+
+function closeGiftNote(){if($('gift-note-dialog').open)$('gift-note-dialog').close()}
+function syncGiftLayout(){const details=$('gift-details'),card=$('gift-card'),home=$('gift-details-home'),slot=$('gift-details-slot');if(receiver){if(details.parentNode!==slot){slot.append(details);details.prepend(card);}const to=state.to.trim();$('gift-dedication').textContent=to?'For '+to+'.':'For you.';$('gift-dedication').title=to?'For '+to+'.':'For you.';$('gift-full').hidden=!document.fullscreenEnabled||!document.documentElement.requestFullscreen;}else{closeGiftNote();if(details.parentNode!==home){home.append(details);details.insertBefore(card,document.querySelector('.receiver-actions'));}}}
+function openGiftNote(){if(!$('gift-note-dialog').open){$('gift-note-dialog').showModal();$('gift-note-dialog').scrollTop=0;$('close-gift-note').focus({preventScroll:true});}}
+$('read-gift').onclick=openGiftNote;$('close-gift-note').onclick=closeGiftNote;
+function fullUI(){const active=!!document.fullscreenElement;$('gift-full').textContent=active?'⊡':'⛶';$('gift-full').setAttribute('aria-label',active?'Exit device fullscreen':'Enter device fullscreen');$('gift-full').title=active?'Exit fullscreen':'Fullscreen';dirty=true;requestAnimationFrame(()=>render());}
+$('gift-full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.fullscreenEnabled&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else return toast('Your gift already fills the available browser screen.');}catch{toast('Device fullscreen is unavailable. The gift still fills your screen.');}};
+document.addEventListener('fullscreenchange',fullUI);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#gift=')){try{state=unpack(location.hash.slice(6));receiver=true;mixMode=state.f.length>1;closeGiftNote();if($('envelope').open)$('envelope').close();stopMusic();spinning=false;spinUI();angle=.13;tilt=0;zoom=1;sync(true);window.scrollTo(0,0);if(state.reveal)showEnvelope()}catch{toast('This gift link is invalid or incomplete.')}}else if(!location.hash&&receiver){state=defaults();receiver=false;mixMode=false;spinning=false;spinUI();stopMusic();angle=.13;tilt=0;zoom=1;sync(true);if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});window.scrollTo(0,0)}});setup3();renderControls();initGL();sync(true);spinUI();if(receiver&&state.reveal)showEnvelope();$('year').textContent=new Date().getFullYear();requestAnimationFrame(animate);if(invalid)toast('This gift link is invalid or incomplete. Create a new one.');
 </script></body></html>
