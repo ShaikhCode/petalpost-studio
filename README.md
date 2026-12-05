@@ -1,10 +1,10 @@
-# Petalpost — Botanical Atelier / V2.0
+# Petalpost — Botanical Atelier / V3.0
 
 **Some flowers never wilt.** Send an interactive flower arrangement with a personal message, using a single shareable link.
 
 A standalone, dependency-free HTML application for GitHub Pages or any static host. No build step, accounts, databases, API keys, external fonts, images, or model downloads.
 
-## What changed in V2
+## What changed in V3
 
 - Redesigned botanical atelier presentation, with six backdrops and a larger interactive specimen area.
 - Rebuilt flower geometry: layered curved rose petals, deeper tulip cups, denser sunflower florets, petal veins, lily speckling, leaf veins and serrated edges, curved stems and botanical variations.
