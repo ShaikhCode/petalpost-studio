@@ -8,7 +8,11 @@
   display: flex;
   flex-direction: column;
   color: var(--ink);
-  background: radial-gradient(ellipse at 47% 37%, #fffcf7, #efe8da);
+  --edge: #e7decd;
+  background:
+    linear-gradient(116deg, #fff8 12%, transparent 34%, #fff4 46%, transparent 60%),
+    radial-gradient(ellipse at 48% 38%, var(--paper) 12%, var(--edge));
+  isolation: isolate;
   overflow: auto;
   overscroll-behavior: contain;
   padding: max(12px, env(safe-area-inset-top)) 16px
@@ -21,7 +25,7 @@
 }
 .room[data-paper="Blush"] {
   --paper: #fff1ef;
-  background: radial-gradient(ellipse at 47% 37%, #fffaf6, #efdbd6);
+  --edge: #ead2cc;
 }
 .room[data-occasion="Birthday"] {
   --wine: #a23f50;
@@ -63,6 +67,9 @@
   outline-offset: 4px;
 }
 .bar {
+  min-height: 44px;
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -91,14 +98,16 @@
   justify-content: center;
   gap: clamp(14px, 3vh, 40px);
 }
+.opened {
+  gap: 8px;
+  justify-content: center;
+}
 .room h1,
 .room h2 {
   margin: 0;
   max-width: min(90vw, 940px);
-  font:
-    italic 400 clamp(30px, min(7vw, 6vh), 64px)/1.14 Georgia,
-    serif;
-  letter-spacing: -0.03em;
+  font: 400 clamp(38px, min(12vw, 8vh), 76px)/1.15 var(--hand, Georgia), serif;
+  text-wrap: balance;
 }
 .room .open {
   flex-direction: column;
@@ -111,33 +120,61 @@
   position: relative;
   display: grid;
   place-items: center;
-  background: var(--paper);
+  background: #ba9a75;
   box-shadow:
     0 18px 35px -12px #4e35174d,
     1px 3px 5px #4e35171f;
   isolation: isolate;
+  perspective: 1200px;
 }
-.envelope::before,
-.envelope::after {
+.pocket,
+.flap,
+.flap::before,
+.pocket::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
 }
-.envelope::before {
-  background: linear-gradient(160deg, transparent 25%, #a8794c36);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 39%, 0 100%);
+.card {
+  position: absolute;
+  inset: 5%;
+  background: var(--paper);
+  color: var(--wine);
+  outline: 1px solid #aa835873;
+  outline-offset: -8px;
+  padding-top: 6%;
 }
-.envelope::after {
+.card svg {
+  width: 12%;
+  height: auto;
+  margin: auto;
+}
+.pocket {
+  background: linear-gradient(140deg, #78512f08, #85643944), var(--paper);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.pocket::after {
+  background: linear-gradient(160deg, transparent 40%, #9c6a3424), var(--paper);
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+}
+.flap {
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 3px 2px #704f2421);
+}
+.flap::before {
   background: var(--paper);
   clip-path: polygon(0 0, 100% 0, 50% 59%);
 }
 .seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  translate: -50% -50%;
   display: grid;
   place-items: center;
   width: 17%;
   aspect-ratio: 1;
-  margin-top: 5%;
   border-radius: 46% 54% 48% 52%;
   color: #f4b7a1;
   background: var(--wine);
@@ -150,11 +187,25 @@
 }
 .seal svg {
   width: 48%;
+  height: auto;
+  stroke-width: 1.2;
 }
 .flowers {
-  width: min(100%, 920px);
+  width: min(100vw, 940px);
   position: relative;
-  flex: 1 0 220px;
+  flex: 1 0 195px;
+  max-height: min(111vw, 940px);
+}
+.flowers canvas {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(5px 13px 12px #44302428);
+}
+.flowers::before {
+  content: "";
+  position: absolute;
+  inset: 12% 0;
+  background: radial-gradient(ellipse, #fffc, transparent 69%);
 }
 .room .action {
   display: inline-flex;
@@ -169,11 +220,12 @@
 .open:hover .action,
 .room button.action:hover {
   background: var(--wine);
+  color: white;
 }
 .letter {
   background: var(--paper);
   margin: auto;
-  padding: 48px clamp(24px, 6vw, 72px);
+  padding: 12px clamp(28px, 6vw, 64px) 50px;
   width: min(92vw, 580px);
   max-height: 86dvh;
   color: var(--ink);
@@ -182,13 +234,19 @@
   outline-offset: -10px;
   text-align: center;
   overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
 }
 .letter::backdrop {
-  background: #1a231e8f;
+  background: #1a231e80;
+  backdrop-filter: blur(5px);
 }
 .letter > svg {
   margin: auto;
   color: var(--wine);
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.25;
 }
 .letter small {
   display: block;
@@ -199,8 +257,9 @@
   letter-spacing: 0.2em;
   margin: 10px 0 24px;
 }
-.letter h2 {
-  font-size: 34px;
+.room .letter h2 {
+  font-size: clamp(36px, 8vw, 52px);
+  max-width: 100%;
 }
 .letter p {
   margin: 24px 0;
@@ -210,14 +269,32 @@
 }
 .letter footer {
   color: var(--wine);
-  font:
-    italic 26px/1.3 Georgia,
-    serif;
+  font: 400 34px/1.25 var(--hand, Georgia), serif;
 }
-.dismiss {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+.room .dismiss {
+  position: sticky;
+  top: 2px;
+  display: flex;
+  margin-left: auto;
+  margin-right: calc(16px - clamp(28px, 6vw, 64px));
+  background: var(--paper);
+}
+@media (max-height: 480px) and (min-width: 580px) {
+  .opened {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    grid-template-rows: 1fr 1fr;
+    justify-items: center;
+  }
+  .flowers {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+  }
+  .opened h1 { align-self: end; }
+  .opened .action { align-self: start; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .envelope {

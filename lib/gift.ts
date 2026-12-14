@@ -1,6 +1,15 @@
 import { unzlibSync, zlibSync } from "fflate";
 
-const species = ["rose", "peony", "tulip", "daisy"] as const;
+export const species = [
+  "rose",
+  "peony",
+  "tulip",
+  "daisy",
+  "sunflower",
+  "lily",
+  "hydrangea",
+  "anemone",
+] as const;
 export type Flower = (typeof species)[number];
 export const occasions = [
   "Romance",
@@ -41,7 +50,7 @@ const prefix = "#gift=4.";
 const maxBytes = 4096;
 
 function check(valid: unknown): asserts valid {
-  if (!valid) throw new Error("Invalid PetalPost gift");
+  if (!valid) throw new Error("Invalid PetalPost Studio gift");
 }
 
 function option<const T extends string>(

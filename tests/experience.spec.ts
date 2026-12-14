@@ -1,5 +1,6 @@
+import sharp from "sharp";
 import { expect, test, type Page } from "@playwright/test";
-import { decode, encode, initial, occasions } from "../lib/gift";
+import { decode, encode, initial, occasions, species } from "../lib/gift";
 
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).first();
@@ -40,11 +41,15 @@ for (const [size, viewport] of Object.entries({
     await page.goto("/");
     const begin = button(page, "Create a bouquet");
     await expect(begin).toBeVisible();
-    await page
-      .locator(".cards img")
-      .evaluateAll((images) =>
-        Promise.all(images.map((img) => (img as HTMLImageElement).decode())),
-      );
+    await page.locator(".cards img").evaluateAll((images) =>
+      Promise.all(
+        images.map((img) => {
+          const image = img as HTMLImageElement;
+          image.loading = "eager";
+          return image.decode();
+        }),
+      ),
+    );
     await checkWidth(page);
     await page.screenshot({
       path: info.outputPath("home.png"),
@@ -83,7 +88,20 @@ for (const [size, viewport] of Object.entries({
     if (size === "desktop") {
       const download = page.waitForEvent("download");
       await button(page, "Download bouquet PNG").click();
-      expect((await download).suggestedFilename()).toMatch(/\.png$/);
+      const png = await download;
+      expect(png.suggestedFilename()).toMatch(/\.png$/);
+      const image = sharp(await png.path());
+      expect(await image.metadata()).toMatchObject({
+        width: 1440,
+        height: 1440,
+        format: "png",
+      });
+      const background = await image
+        .extract({ left: 18, top: 18, width: 1, height: 1 })
+        .removeAlpha()
+        .raw()
+        .toBuffer();
+      expect([...background]).toEqual([250, 245, 235]);
     }
 
     const recipient = await browser.newContext({
@@ -122,7 +140,7 @@ test("invalid links have a safe route back to the studio", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /incomplete or damaged/ }),
   ).toBeVisible();
-  await button(page, "Go to PetalPost").click();
+  await button(page, "Go to PetalPost Studio").click();
   await expect(button(page, "Create a bouquet")).toBeVisible();
   expect(new URL(page.url()).hash).toBe("");
 });
@@ -132,7 +150,7 @@ test("edit every species, undo, restore local draft and preview custom stationer
 }) => {
   await page.goto("/");
   await button(page, "Create a bouquet").click();
-  for (const stem of ["rose", "daisy", "peony", "tulip"]) {
+  for (const stem of species) {
     await button(page, "Add " + stem).click();
     await expect(page.getByText("6 of 7 stems")).toBeVisible();
     await button(page, "Remove " + stem).click();
@@ -255,4 +273,68 @@ test("slow assets, corrupt local draft and sharing APIs", async ({ page }) => {
   await page.getByRole("button", { name: /^Share/ }).click();
   await expect(page).toHaveTitle(url);
   expect(errors).toEqual([]);
+});
+
+test("Golden Hour can be customized with the other new flowers and delivered", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Golden Hour/ }).click();
+  await button(page, "Remove daisy").click();
+  for (const name of ["lily", "hydrangea", "anemone"])
+    await button(page, "Add " + name).click();
+  await button(page, "Write a letter").click();
+  await button(page, "Share gift").click();
+  const url = await page.getByLabel("Gift link").inputValue();
+  await page.goto(url);
+  await button(page, "Open gift").click();
+  await flowersVisible(page);
+  await expect(
+    page.getByRole("img", { name: /sunflower.*lily.*hydrangea.*anemone/ }),
+  ).toBeVisible();
+});
+
+test("occasion filter, stationery suggestion and About dialog", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await button(page, "About & privacy").click();
+  await expect(page.getByRole("dialog")).toContainText("PetalPost Studio");
+  await page.keyboard.press("Escape");
+  await button(page, "Friendship").click();
+  await expect(page.locator("#collection .cards button")).toHaveCount(1);
+  await page.getByText("Golden Hour").click();
+  await button(page, "Write a letter").click();
+  await expect(page.getByLabel("Occasion")).toHaveValue("Friendship");
+  await page.getByLabel("Message", { exact: true }).fill("My note");
+  await button(page, "Suggest a message").click();
+  await expect(page.getByLabel("Message", { exact: true })).toHaveValue(
+    "My note",
+  );
+  await button(page, "Replace my message").click();
+  await expect(page.getByLabel("Message", { exact: true })).toHaveValue(
+    /laugh/,
+  );
+});
+
+test("the first click is available only when the editor can respond", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/*.js*", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  const create = button(page, "Create a bouquet");
+  try {
+    await expect(create).toBeDisabled();
+  } finally {
+    release();
+  }
+  await create.click();
+  await expect(button(page, "Add sunflower")).toBeVisible();
 });

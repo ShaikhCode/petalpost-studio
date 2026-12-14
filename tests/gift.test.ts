@@ -1,3 +1,4 @@
+import { bouquet } from "../components/geometry";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { zlibSync } from "fflate";
@@ -7,6 +8,7 @@ import {
   initial,
   isLegacy,
   occasions,
+  species,
   validate,
 } from "../lib/gift";
 
@@ -90,4 +92,20 @@ test("only route V1 and V3 gifts with recognized blooms to the old app", () => {
   assert.ok(isLegacy(legacy(3, ["mixed"])));
   assert.equal(isLegacy(legacy(3, ["unknown"])), false);
   assert.equal(isLegacy(legacy(4, ["rose"])), false);
+});
+
+test("expanded flower collection survives gift links and produces finite 3D meshes", () => {
+  for (const kind of species) {
+    for (const low of [true, false]) {
+      const gift = { ...initial, flowers: [kind, kind, kind] };
+      assert.deepEqual(decode(encode(gift)), gift);
+      const mesh = bouquet(gift, low);
+      for (const key of ["normal", "position", "color"])
+        assert.ok(
+          mesh.getAttribute(key).array.every(Number.isFinite),
+          kind + " " + key,
+        );
+      mesh.dispose();
+    }
+  }
 });

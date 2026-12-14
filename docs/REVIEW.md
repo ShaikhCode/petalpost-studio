@@ -1,60 +1,48 @@
-# Migration review · 14 December 2026
+﻿# PetalPost Studio release review
 
-## Audit and design choices
+15 December 2026 · Local Next.js production build on Windows
 
-V3 combined the editor, fragment handling, software rasterizer and WebGL renderer in one page. The custom surfaces repeated the same petal profiles and positions with simplified shading. Fixed layouts, small color changes and limited light transport made surfaces look artificial. Its standalone export and original flower library remain in the legacy file. The migration prioritized believable stills, working gift links, the recipient flow and then optional interactive geometry.
+## Approach and research
 
-[Virtual Bouquet Maker](https://www.virtualbouquetmaker.com/help) and [BouquetLink](https://bouquetlink.com/) informed the short create-and-share workflow. [FLOWERBX](https://www.flowerbx.com/us/flowers/roses) informed the photographic presentation and wrapping choices. [Poly Haven's CC0 Empodium](https://polyhaven.com/a/flower_empodium) is a groundcover wildflower. It was not a substitute for the desired cut flowers. [SideFX on scattering](https://www.sidefx.com/docs/houdini/solaris/support/sss.html) illustrates the light transport missing from a simple surface shader.
+The initial mobile walkthrough revealed a large amount of space between the envelope heading and bouquet. A second issue was the same frontal flower cutout appearing on every repeated stem. The initial procedural study lacked self-shadowing, detailed surface texture and visible differences between the two sides of a petal.
 
-## Review findings
+We kept an editorial homepage with a short route into the studio. A full-screen viewer works best for opening a gift. The editor needs room to compare the bouquet with the available stems. In portrait mode it keeps the preview above the controls.
 
-| Perspective | Check or resulting change |
+[Digital bouquet sharing](https://bouquetlink.com/) informed the occasion-to-letter flow. [FLOWERBX arrangements](https://www.flowerbx.com/ae/floral-concierge/statement-arrangements) informed the emphasis on proportion. Comparing Golden Hour with [FNP's sunflower bouquet](https://www.fnp.sg/gift/sunny-hill-20-sunflowers-bouquet) showed the benefit of closer flower heads, variation in petal direction and a tight gathering point. No reference photography ships with the site.
+
+| Option | Decision |
 | --- | --- |
-| Product | Kept the free gift flow backend-free and retained old links. A new occasion does not overwrite a note. |
-| Art direction | Replaced the graphic bow with a silk cutout and lowered the paper edges after screenshot review. |
-| UI | Adjusted mobile photo spacing and simplified the primary route into the studio. |
-| 3D | Verified a real WebGL2 render in headless Chrome using software graphics. Removed a fallback component that unmounted a working renderer. |
-| Architecture | Isolated geometry, codec, sharing and recipient code. Kept edit state local. |
-| Performance | Replaced startup canvas work with thumbnails and preloaded a smaller mobile hero. |
-| Security | Allowlisted fields, bounded decompression, verified checksums and rendered notes as text. Production npm audit reported zero known vulnerabilities. |
-| QA | Corrected a test that matched the Next.js route announcer as well as the fallback alert. |
-| Mobile | Checked 390 × 844 and 820 × 1180 layouts alongside 1440 × 960. Reviewed the sticky preview and touch controls. |
-| Recipient | Tested keyboard opening, escaped HTML, dialog dismissal, replay and denied media APIs in separate contexts. |
+| Scanned meshes | [Poly Haven's CC0 Empodium](https://polyhaven.com/a/flower_empodium) depicts a groundcover species. No matching collection of eight verified, redistributable cut flowers was secured. |
+| Photographic composition | Default for gifts. Local generated cutouts, alternate views, paper, foliage and satin can be composed on a phone without a GPU scene. |
+| Procedural 3D | Optional interactive study with directional shadows, a soft contact shadow, petal rim lighting, veins and speckling. Geometry is free to rotate by drag. |
+| Physical transmission | [Light transport through thin material](https://www.sidefx.com/docs/houdini/solaris/support/sss.html) is approximated by the shader. True scattering and scanned texture maps would require further evaluation on mobile hardware. |
 
-## Production shell measurements
+## Findings and changes
 
-Lighthouse 13.8.0 mobile simulation, local production server, Chrome, one run per version. These are lab observations. Network, hardware and deployment changes can alter the results.
+| Review | Finding and response |
+| --- | --- |
+| Product | Six occasion recommendations cover the existing gifting themes. Suggestions preserve the current letter until explicitly accepted. |
+| Art direction | Replaced hard-edged paper with photographed-style folds. Reviewed the six arrangements against the earlier versions. |
+| Botanical rendering | Alternate views for roses, peonies, sunflowers and daisies, layered foliage and closer spacing reduce repetition. |
+| Interaction design | Local typography, wrapping and ribbon samples, a compact flower list and a sticky next step on phones. |
+| Architecture | Kept local editor state, bounded decoded asset cache and versioned gift codec. The offline exporter is separate from the viewer. |
+| Performance | Resized six transparent previews and reduced alpha precision. Removed full-size image requests from the flower picker. |
+| Security | Validated fragment and draft data. The offline file uses a restrictive content policy, no scripts and text nodes for names and messages. The production dependency audit reported no known vulnerabilities. |
+| QA | Split script-disabled offline interaction from native media verification in a second offline context. A separate textarea label remains stable after typing. |
+| Mobile | Throttling revealed a lost click before hydration. Buttons now wait for event handlers. Verified that a bouquet painted with 4x CPU slowdown, 150 ms latency and a 190,000 byte/s download limit in Chrome. |
+| Recipient | Reviewed envelope, reveal, letter and replay. Backgrounding stops music. A denied fullscreen request or missing image leaves the letter reachable. |
 
-| Metric | Initial migration | Optimized |
-| --- | ---: | ---: |
-| Performance | 74 | 98 |
-| Accessibility | 100 | 100 |
-| Best practices | 100 | 100 |
-| SEO | 100 | 100 |
-| First contentful paint | 0.9 s | 0.8 s |
-| Largest contentful paint | 3.3 s | 2.4 s |
-| Total blocking time | 800 ms | 40 ms |
-| Cumulative layout shift | 0 | 0 |
-| Transferred | 848 KiB | 437 KiB |
+## Test evidence
 
-## Verification results
+Build, ESLint, strict TypeScript and all six Node tests passed. The browser suite exercises the editor, local draft recovery, customization, invalid fragments, shared links in separate sessions, legacy V3 gifts, downloads, denied browser APIs, unavailable assets, slow JavaScript and the WebGL fallback. V1 recognition has unit coverage.
 
-Production build, ESLint, strict TypeScript and all five Node tests passed. Each browser ran the same nine Playwright scenarios against the local production build.
+Chrome axe checks returned zero violations under the selected WCAG A/AA rules on home, editor, letter composer, sharing, envelope and opened letter. Automated tests cannot establish full accessibility conformance. Manual Chrome checks exercised the actual 3D view and forced WebGL context loss. The still composition returned after loss.
 
-| Browser | Passed |
-| --- | ---: |
-| Chrome | 9/9 |
-| Microsoft Edge | 9/9 |
-| Playwright Firefox | 9/9 |
-| Playwright WebKit on Windows | 9/9 |
+[Desktop](desktopstudio.webp) · [Tablet](tabletstudio.webp) · [Mobile](mobilestudio.webp) · [3D](render.webp) · [Gift](reveal.webp) · [Letter](note.webp)
 
-WebKit coverage does not establish a pass on Safari or iOS. V1 recognition was tested at the codec level. A V3 gift also opened in the legacy page in each browser. The happy path for 3D was inspected separately in Chrome. A Three.js clock deprecation warning appeared in the renderer stack.
+## Limitations and next steps
 
-[Desktop studio](desktopstudio.webp) ? [Mobile studio](mobilestudio.webp) ? [Tablet studio](tabletstudio.webp) ? [3D study](render.webp) ? [Peach palette](peach.webp)
-
-## Limits and next steps
-
-The still view uses one cutout per species, so repeated stems can look similar. The 3D mode is stylized, with procedural surface detail, vertex shading and directional lights. It lacks scan-quality petal transmission, measured material maps and contact shadows. Before expanding the range, source multiple licensed, redistributable cut-stem scans per species with normal, roughness, opacity and thickness maps. Review mesh budgets, compression and true backlighting on real mobile GPUs. Do not treat a model viewer screenshot as evidence of redistribution rights.
-
-The V4 experience omits vases, offline installation, standalone HTML/video exports and the full legacy catalog. Public fragment links depend on the host remaining available. No live external message was sent. The tests simulate clipboard and native sharing, delayed assets and a low CPU core count. Verify physical device interaction, audio quality, QR scanning, real messaging apps and production hosting before a public release.
-
+- The still arrangement uses generated photographic-style assets. Some repeated stems share a silhouette. The separate procedural 3D study is stylized and can show intersections at unusual viewing angles. The Three.js dependency stack emits deprecation notices during testing.
+- Prioritize verified, redistributable cut-stem scans with normal, opacity and thickness maps before extending the catalogue to orchids and lavender. Vases and a standalone installable PWA are outside this build.
+- WebKit on Windows does not establish a pass on native Safari. Test physical phones, audio quality, QR scanning, actual sharing destinations and public HTTPS links before launch. Browser tests use separate contexts and mocked system sharing. No external gift was sent.
+- No verified developer profile was available in the independent project. The About panel describes the build and privacy model without external personal links. No hosting project or Git remote was configured.

@@ -16,6 +16,15 @@ import type { Gift } from "../lib/gift";
 import Bouquet from "./Bouquet";
 import s from "./Recipient.module.css";
 
+const dedications: Record<string, string> = {
+  Romance: "With love",
+  Appreciation: "With gratitude",
+  Friendship: "To our friendship",
+  Apology: "I’m sorry",
+  Celebration: "Congratulations",
+  Birthday: "Happy birthday",
+};
+
 // Original music-box motif, synthesized locally after an explicit click.
 function chime(ctx: AudioContext) {
   const score = [
@@ -53,6 +62,9 @@ export default function Recipient({
   const reduced = useReducedMotion();
 
   useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (document.hidden) silence();
+    };
     const update = () =>
       setFullscreen(
         document.fullscreenEnabled
@@ -61,8 +73,10 @@ export default function Recipient({
       );
     update();
     document.addEventListener("fullscreenchange", update);
+    document.addEventListener("visibilitychange", pauseWhenHidden);
     return () => {
       document.removeEventListener("fullscreenchange", update);
+      document.removeEventListener("visibilitychange", pauseWhenHidden);
       void audio.current?.close().catch(() => {});
       audio.current = null;
     };
@@ -85,14 +99,27 @@ export default function Recipient({
   async function music() {
     setStatus("");
     if (audio.current) return silence();
+    let ctx: AudioContext | undefined;
     try {
-      const ctx = new AudioContext();
+      ctx = new AudioContext();
       audio.current = ctx;
-      await ctx.resume();
+      const limit = window.setTimeout(() => {
+        if (audio.current === ctx && ctx?.state !== "running") {
+          silence();
+          setStatus("Music is unavailable in this browser.");
+        }
+      }, 3000);
+      try {
+        await ctx.resume();
+      } finally {
+        window.clearTimeout(limit);
+      }
       if (ctx !== audio.current) return;
+      if (ctx.state !== "running") throw new Error("Playback blocked");
       chime(ctx);
       setPlaying(true);
     } catch {
+      if (ctx && audio.current !== ctx) return;
       silence();
       setStatus("Music is unavailable in this browser.");
     }
@@ -116,6 +143,11 @@ export default function Recipient({
       ref={root}
       data-paper={gift.paper}
       data-occasion={gift.occasion}
+      data-open={open}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || letter.current?.open || document.fullscreenElement) return;
+        onClose?.();
+      }}
     >
       <div className={s.bar}>
         {onClose && (
@@ -169,7 +201,11 @@ export default function Recipient({
             className={s.sealed}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: reduced ? 0 : 40 }}
+            exit={{
+              opacity: 0,
+              y: reduced ? 0 : 45,
+              transition: { duration: duration * 0.8, delay: duration },
+            }}
             transition={{ duration }}
           >
             <h1>
@@ -177,9 +213,19 @@ export default function Recipient({
             </h1>
             <button autoFocus className={s.open} onClick={() => setOpen(true)}>
               <span aria-hidden="true" className={s.envelope}>
-                <span className={s.seal}>
-                  <Flower2 size={30} strokeWidth={1.2} />
-                </span>
+                <motion.span className={s.card}
+                  exit={{ y: reduced ? 0 : "-40%", transition: { delay: duration * 0.65, duration } }}>
+                  <Flower2 strokeWidth={1.2} />
+                </motion.span>
+                <span className={s.pocket} />
+                <motion.span className={s.flap} exit={{
+                  rotateX: reduced ? 0 : 172,
+                  transition: { duration: duration * 1.3, ease: "easeInOut" },
+                }}>
+                  <motion.span className={s.seal} exit={{ opacity: 0, transition: { duration: duration * 0.55 } }}>
+                    <Flower2 size={30} strokeWidth={1.2} />
+                  </motion.span>
+                </motion.span>
               </span>
               <span className={s.action}>Open gift</span>
             </button>
@@ -198,7 +244,7 @@ export default function Recipient({
             </h1>
             <motion.div
               className={s.flowers}
-              initial={reduced ? false : { scale: 0.8, y: 45 }}
+              initial={reduced ? false : { scale: 0.9, y: 52 }}
               animate={{ scale: 1, y: 0 }}
               transition={{ duration: duration * 3, ease: "easeOut" }}
             >
@@ -207,7 +253,10 @@ export default function Recipient({
             <button
               autoFocus
               className={s.action}
-              onClick={() => letter.current?.showModal()}
+              onClick={() => {
+                letter.current?.showModal();
+                letter.current?.scrollTo(0, 0);
+              }}
             >
               <Mail size={18} /> Read letter
             </button>
@@ -223,20 +272,7 @@ export default function Recipient({
           <X />
         </button>
         <Flower2 aria-hidden="true" size={32} strokeWidth={1.2} />
-        <small>
-          {
-            (
-              {
-                Romance: "With love",
-                Appreciation: "With gratitude",
-                Friendship: "To our friendship",
-                Apology: "I?m sorry",
-                Celebration: "Congratulations",
-                Birthday: "Happy birthday",
-              } as Record<string, string>
-            )[gift.occasion]
-          }
-        </small>
+        <small>{dedications[gift.occasion]}</small>
         <h2>
           For <bdi>{name}</bdi>
         </h2>

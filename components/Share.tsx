@@ -50,10 +50,25 @@ function QR({ url }: { url: string }) {
   );
 }
 
-function ShareOptions({ url }: { url: string }) {
+function ShareOptions({ url, gift }: { url: string; gift: Gift }) {
   const field = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
   const [showQR, setShowQR] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    setMessage("Preparing your offline gift…");
+    try {
+      const { downloadGift } = await import("../lib/export");
+      await downloadGift(gift);
+      setMessage("Open the downloaded HTML file in a browser, even offline.");
+    } catch {
+      setMessage("Couldn’t create the file. Check your connection and retry.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function copy() {
     try {
@@ -122,6 +137,9 @@ function ShareOptions({ url }: { url: string }) {
         >
           {showQR ? "Hide QR code" : "Show QR code"}
         </button>
+        <button type="button" disabled={saving} onClick={save}>
+          Download offline gift HTML
+        </button>
       </div>
       <p role="status">{message}</p>
       {showQR && <QR url={url} />}
@@ -138,5 +156,5 @@ export default function Share({ gift }: { gift: Gift }) {
   } catch {
     return <p role="alert">Check your flowers and note before sharing.</p>;
   }
-  return <ShareOptions key={url} url={url} />;
+  return <ShareOptions key={url} url={url} gift={gift} />;
 }

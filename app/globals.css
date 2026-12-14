@@ -1,4 +1,34 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: Caveat;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2")
+    format("woff2");
+}
 :root {
   --ink: #1d4236;
   --wine: #842d42;
@@ -8,7 +38,7 @@ body {
   color: var(--ink);
   background: #fcfaf5;
   font:
-    16px/1.55 Arial,
+    16px/1.55 "DM Sans",
     sans-serif;
   margin: 0;
 }
@@ -102,7 +132,7 @@ nav {
   margin: 4% 0 4% 8%;
 }
 small {
-  font: 600 11px/1.5 Arial;
+  font: 600 11px/1.5 "DM Sans";
   letter-spacing: 2.3px;
   text-transform: uppercase;
   color: var(--wine);
@@ -184,7 +214,16 @@ h2 {
 .cards button:nth-child(2) div {
   background: #f5ecda;
 }
-.cards button:last-child div {
+.cards button:nth-child(4) div {
+  background: #fff0ce;
+}
+.cards button:nth-child(5) div {
+  background: #e4e9f5;
+}
+.cards button:nth-child(6) div {
+  background: #f2e5ef;
+}
+.cards button:nth-child(3) div {
   background: #e5e9de;
 }
 .cards svg {
@@ -257,6 +296,19 @@ h2 {
 .row small,
 .stem div:nth-child(2) {
   margin-right: auto;
+}
+.flower-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  column-gap: 20px;
+}
+.flower-list .stem {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.flower-list .bud {
+  width: 46px;
+  background-size: 66px;
 }
 .stem {
   border-bottom: 1px solid var(--line);
@@ -424,4 +476,348 @@ h2 {
   * {
     transition: none !important;
   }
+}
+:root {
+  --display: "Newsreader", Georgia, serif;
+  --hand: "Caveat";
+}
+.brand {
+  font-family: var(--display);
+  font-size: 33px;
+  line-height: 0.94;
+  gap: 8px;
+}
+.brand span {
+  padding-top: 5px;
+}
+.brand b {
+  display: block;
+  font:
+    600 10px/1.1 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.43em;
+  text-transform: uppercase;
+  margin-top: 3px;
+  color: var(--wine);
+}
+:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 4px;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
+h1,
+h2,
+.cards button {
+  font-family: var(--display);
+  letter-spacing: -0.038em;
+}
+.intro h1 {
+  font-weight: 420;
+  line-height: 1.03;
+}
+.intro em {
+  font-weight: 380;
+}
+.occasion-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: -8px 0 28px;
+}
+.occasion-filter button {
+  padding: 4px 14px;
+  border-radius: 28px;
+  font-size: 14px;
+}
+.occasion-filter [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.occasion-filter [aria-pressed="true"]:hover {
+  color: white;
+}
+.cards[data-filtered="true"] {
+  grid-template-columns: minmax(0, 430px);
+  justify-content: center;
+}
+.site-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 7%;
+  font: 22px var(--display);
+}
+.about {
+  background: #fffcf6;
+  color: var(--ink);
+  width: min(90%, 540px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 44px);
+}
+.about::backdrop {
+  background: #17271f88;
+}
+.about h3 {
+  font: 26px var(--display);
+  margin: 24px 0 8px;
+}
+.about h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+.about button {
+  margin-top: 20px;
+}
+.panel textarea.stationery {
+  font:
+    24px/1.34 var(--hand),
+    Georgia,
+    serif;
+  background: #fffaf0;
+}
+.panel .stationery[data-paper="Blush"] {
+  background: #fff1ed;
+}
+.inspiration {
+  color: var(--wine);
+  padding-inline: 2px;
+}
+.inspiration div {
+  padding: 14px 18px;
+  background: #f4e9e4;
+}
+.inspiration p {
+  font:
+    23px/1.3 var(--hand),
+    serif;
+  color: var(--ink);
+}
+.recommend {
+  margin: 0 0 14px;
+  border-block: 1px solid var(--line);
+}
+.recommend summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 15px;
+}
+.recommend button {
+  color: var(--wine);
+  padding: 0 0 10px;
+}
+.recommend label {
+  margin: 0 0 5px;
+}
+.sample {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #37241030;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+[data-color="Classic"],
+[data-color="Wine"] {
+  background: #862841;
+}
+[data-color="Peach"] {
+  background: #f6b08d;
+}
+[data-color="Ivory"] {
+  background: #eee4cc;
+}
+[data-color="Kraft"] {
+  background: #bc905d;
+}
+[data-color="Sage"] {
+  background: #809372;
+}
+[data-color="Gold"] {
+  background: #dda845;
+}
+.panel .row:has(.sample) {
+  gap: 8px;
+}
+.panel .row:has(.sample) select {
+  padding-inline: 7px;
+}
+.flower-list .bud {
+  background-position: center;
+  background-size: cover;
+  height: 45px;
+}
+.flower-list .stem button {
+  border-radius: 50%;
+}
+.flower-list .stem button:enabled:hover {
+  background: #f1e6dc;
+}
+.panel [aria-label="Share your bouquet"] .row {
+  justify-content: flex-start;
+  gap: 12px 20px;
+}
+.panel [aria-label="Share your bouquet"] .row button:last-child {
+  width: 100%;
+  justify-content: start;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+@media (min-width: 1020px) {
+  .panel {
+    padding: 30px clamp(28px, 3vw, 66px);
+  }
+  .studio {
+    grid-template-columns: 52% 48%;
+  }
+}
+@media (max-width: 850px) {
+  .brand {
+    font-size: 26px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 31px;
+  }
+  .brand b {
+    font-size: 9px;
+  }
+}
+@media (max-width: 680px) {
+  .occasion-filter {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow: auto;
+    margin-inline: -6vw;
+    padding: 6px 6vw;
+    scrollbar-width: thin;
+  }
+  .occasion-filter button {
+    flex: none;
+  }
+  .site-end {
+    font-size: 18px;
+    padding-inline: 5%;
+  }
+  .panel .next-step {
+    position: sticky;
+    bottom: 10px;
+    box-shadow: 0 0 0 6px #fcfaf5;
+    z-index: 2;
+  }
+  .panel :is(input, button, select, textarea, summary) {
+    scroll-margin-top: calc(35svh + 25px);
+    scroll-margin-bottom: 84px;
+  }
+  .stage {
+    height: clamp(215px, 38svh, 420px);
+  }
+  .panel h2 {
+    margin: 8px 0 16px;
+  }
+  .panel label:has(.sample) {
+    font-size: 12px;
+  }
+}
+@media (max-height: 530px) and (max-width: 680px) {
+  .stage {
+    position: relative;
+  }
+  .panel .next-step {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover img {
+    transform: rotate(-9deg);
+  }
+  .brand img {
+    transition: transform 0.3s;
+  }
+  .panel > h2,
+  .intro {
+    animation: arrival 0.45s ease-out;
+  }
+  @keyframes arrival {
+    from {
+      transform: translateY(6px);
+      opacity: 0.3;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+.invalid {
+  max-width: 620px;
+  margin: 15vh auto;
+  padding: 28px;
+  text-align: center;
+}
+.invalid .lucide {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 25px;
+  color: var(--wine);
+}
+.invalid button {
+  margin-top: 24px;
+}
+.opening {
+  height: 100svh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  font: 24px var(--display);
+}
+.panel label[for="gift-note"] {
+  margin: 0 0 6px;
+}
+@media (max-width: 680px) {
+  .panel .next-step {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    box-shadow:
+      0 18px 0 22px #fcfaf5,
+      0 3px 18px 10px #fcfaf5;
+  }
+  .panel :is(input, button, select, textarea, summary) {
+    scroll-margin-top: calc(38svh + 16px);
+  }
+  .studio:has(textarea) .stage {
+    height: 26svh;
+    min-height: 160px;
+  }
+  .panel .row:has(.sample) {
+    gap: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .brand {
+    font-size: 22px;
+  }
+  .outlineBtn {
+    padding: 7px 9px;
+  }
+  .brand img {
+    width: 26px;
+  }
+}
+@media (max-width: 680px) and (max-height: 540px) {
+  .panel .next-step {
+    box-shadow: none;
+  }
+}
+header .brand:disabled,
+.cards button:disabled {
+  opacity: 1;
+}
+.intro [aria-busy="true"] {
+  opacity: 0.8;
+  cursor: progress;
 }

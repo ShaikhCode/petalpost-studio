@@ -17,3 +17,16 @@ Thumbs.db
 *.pem
 *.key
 
+
+# Local development and private config
+.npm/
+.pnpm-store/
+.turbo/
+.cache/
+.auth/
+playwright/.auth/
+*.pfx
+*.p12
+*.local
+*.bak
+*.swp
