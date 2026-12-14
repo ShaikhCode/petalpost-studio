@@ -1,49 +1,77 @@
-# Petalpost — Botanical Atelier / V3.0
+﻿# PetalPost V4
 
-**Some flowers never wilt.** Send an interactive flower arrangement with a personal message, using a single shareable link.
+*Some flowers never wilt.*
 
-A standalone, dependency-free HTML application for GitHub Pages or any static host. No build step, accounts, databases, API keys, external fonts, images, or model downloads.
+Make a bouquet, write a letter and send a link. Opening a gift requires no account, payment or server-side record.
 
-## What changed in V3
+![Homepage and curated collection](docs/desktophome.webp)
 
-- Redesigned botanical atelier presentation, with six backdrops and a larger interactive specimen area.
-- Rebuilt flower geometry: layered curved rose petals, deeper tulip cups, denser sunflower florets, petal veins, lily speckling, leaf veins and serrated edges, curved stems and botanical variations.
-- New WebGL lighting with soft backlight, satin highlights, procedural surface grain, and mild perspective. WebGL is used when available.
-- Replaced the old flat-shaded Canvas fallback with a software 3D rasterizer: interpolated vertex colors and lighting, perspective projection, per-pixel depth testing. The fallback renders at a bounded resolution to reduce CPU cost.
-- Stardust mode distributes approximately 42,000 colored particles over the actual mesh surface. Both renderers support it.
-- Hand-tied bouquets or individual single specimens, six moods, zoom, drag, keyboard rotation, automatic turntable and a reduced-motion preference.
-- All prior gift functionality preserved: personalized names and notes, share links, standalone HTML gift downloads, and 1080 × 1440 PNG postcards.
+## Quick start
 
-## Flower collection
+Use Node.js 24 and npm. From the repository root run
 
-Roses, sunflowers, lavender, tulips, lilies, hydrangeas, daisies, cherry blossoms, and a mixed bouquet preset. Choose one type or mix up to five varieties. Single specimen mode displays one type only; switching to the mixed preset or enabling mixing restores bouquet mode.
+```sh
+npm ci
+npm run dev
+```
 
-## Run and publish
+Open [localhost](http://localhost:3000). No keys or environment file are required. Use a public HTTPS deployment for links that need to work on other devices.
 
-1. Extract the ZIP. Open `index.html` in a modern browser for offline use.
-2. For public sharing, upload `index.html` and `.nojekyll` to the root of a GitHub repository, for example `petalpost`. Keep this README alongside them.
-3. In repository Settings → Pages, choose deployment from the branch containing `index.html` (usually `main`, root folder).
-4. Visit the published site, pick flowers and appearance, personalize the gift, and select **Create gift link**. Send the generated URL. Recipients need internet access to open a hosted link initially; the downloaded HTML gift works offline.
-5. For offline sharing, choose **Save gift HTML** and send the actual file. The recipient opens it in a browser. Some messaging apps block HTML attachments; send a hosted link or PNG instead.
+## The studio
 
-Existing V1 gift links still use the same `#gift=` format. They open in V2 with the default bouquet and natural art style if those new fields are absent.
+Choose one to seven stems from roses, peonies, tulips and daisies. Start from one of three arrangements or edit the default. Change the palette, paper and silk ribbon. Undo and redo cover the last 80 states, including letter edits. The most recent edited draft stays in this browser. Use **Resume draft** or **Delete local draft** on the home screen.
 
-## Implementation
+![Studio](docs/desktopstudio.webp)
 
-- `index.html`: all markup, responsive CSS, controls, flower geometry, vector math, rendering, share/export logic.
-- `.nojekyll`: prevents unnecessary Jekyll processing on GitHub Pages.
-- `README.md`: documentation.
+**View in 3D** opens an optional procedural study. Drag to inspect, then return to the still view. The photographic composite is used in previews, the recipient experience and the bouquet PNG. Its bloom placement differs from the 3D arrangement.
 
-Each bloom is built from parametric surfaces. The geometry contains positions, normals and vertex colors. WebGL draws shaded triangle meshes or sampled surface points. A Canvas 2D software renderer uses a depth buffer and smooth vertex interpolation when WebGL is unavailable. A simple SVG illustration is available if neither rendering context can be initialized.
+Add names, a note of up to 660 UTF-16 code units, an occasion, stationery and optional synthesized music. **Preview gift** opens the same envelope and letter the recipient sees. Music and fullscreen require interaction and browser support.
 
-The share payload uses UTF-8 JSON encoded as URL-safe Base64 in the URL fragment. It stores only the flower IDs, backdrop, names, message, arrangement and art style, not image data. It is **not encrypted**; anyone with the link can decode the contents. No account or server stores the note. Do not include sensitive personal information. The host may still log ordinary page requests.
+| Envelope | Mobile reveal |
+| --- | --- |
+| ![Envelope](docs/letter.webp) | ![Opened gift](docs/mobilerecipient.webp) |
 
-PNG export captures the current camera view. Zoom and rotation are local viewing controls, not part of the gift payload. Offline HTML export embeds the same validated payload into a metadata field, making the file self-contained.
+## Sharing and privacy
 
-## Keyboard and touch
+Copy the URL, share through the system sheet or WhatsApp, or display a QR code. The PNG contains the bouquet alone. Sharing services receive the link when used. Verify the destination before sending.
 
-Drag the flower to rotate it. Focus the preview and use arrow keys to rotate, `+` or `-` to zoom. Use the reset button to return to the original composition. On mobile, horizontal dragging rotates while vertical gestures can scroll the page. Reduced-motion users start with rotation paused.
+V4 serializes validated JSON, compresses with zlib and stores base64url data in the URL fragment. Identical gifts produce identical URLs. Links are readable, unsigned and cannot be revoked. Editing creates a new link. The checksum catches corruption and does not authenticate the sender. Avoid sensitive information on shared devices or in gifts. Long messages can exceed the limits of some chat applications or QR scanners.
 
-## Validation and limitations
+Recognized V1 and V3 fragments route to the preserved standalone app in [public/legacy.html](public/legacy.html). The original repository is available at commit `afcc892`. Existing links need the old origin and path to remain reachable. Moving domains does not automatically migrate them.
 
-Checked in headless Chromium with the software Canvas renderer: all flower presets, single specimen, mixed bouquet, style and backdrop selection, UTF-8 gift payload, offline HTML export and reload, PNG download, and 390px mobile viewport without horizontal overflow. JavaScript syntax was checked with Node. The browser environment did not expose WebGL or permit navigation to local/hosted test URLs, so native WebGL shader execution, actual hosted-link opening, and system share/clipboard behavior require testing on real devices. The flower models are procedural, stylized botanical 3D rather than photographic scans. Rendering speed depends on device capabilities, especially dense arrangements on the software fallback.
+## Architecture
+
+- Next.js App Router, strict TypeScript and Tailwind CSS. The shell is statically rendered. State is local to the editor and the URL codec lives in [lib/gift.ts](lib/gift.ts).
+- [Bouquet](components/Bouquet.tsx) caches decoded cutouts, tints petals and draws the composition into canvas. The collection uses precomputed WebP thumbnails. Refresh them after changing presets by exporting the corresponding still canvases at 640 pixels square.
+- [Scene](components/Scene.tsx) loads Three.js, React Three Fiber and Drei on demand. [Geometry](components/geometry.ts) builds curved surfaces in one vertex-colored mesh. The renderer caps pixel density, reduces detail on small or low-core devices and requests frames during movement. A context failure restores the still.
+- [Recipient](components/Recipient.tsx) handles Motion transitions, the native letter dialog, Web Audio and fullscreen. [Share](components/Share.tsx) loads QR generation on request.
+
+## Verify
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm start
+```
+
+With the server running, in another terminal run
+
+```sh
+npx playwright install chromium
+npm run e2e
+```
+
+Set `PETAL_URL` to change the server address and `PETAL_BROWSER` to chrome, msedge, firefox or webkit. Install corresponding browsers first. Browser tests write screenshots and failure traces to ignored test-results. See [review and measurements](docs/REVIEW.md).
+
+## Deploy from GitHub
+
+1. Push the migration to a GitHub branch and import the repository into Vercel with the Next.js framework preset and repository root as the app directory.
+2. Use Node 24, the committed lockfile and the default build and output settings. Keep Vercel system variables enabled. Metadata and the sitemap use VERCEL_PROJECT_PRODUCTION_URL. For other hosts supply that variable as a bare hostname at build time.
+3. Test a preview deployment in a fresh browser session. Verify the production domain, the root route, /index.html redirect and /legacy.html. Share gifts from a permanent public domain. Protected preview URLs require access.
+4. Promote the reviewed branch. Keep the prior host serving existing paths or set up compatible redirects before retiring it. A static GitHub Pages upload of the repository root will not run this application.
+
+## Contributing
+
+Keep old gift fixtures and version incompatible changes. Add codec and browser coverage for new options. Compare still, 3D and reduced-motion views on phones and desktops. Include source, rights and size information for new assets in [ASSETS.md](ASSETS.md). Run the checks above before opening a pull request.
